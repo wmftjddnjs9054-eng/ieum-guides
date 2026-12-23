@@ -4,21 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light only">
-<title>이음 · 여성기업확인서 신청 안내</title>
-<meta name="description" content="여성기업확인서, 서류 3가지면 준비됩니다. 양식과 작성 예시, 발급 절차까지.">
+<title>이음 · 여성기업 확인서 진행 안내</title>
+<meta name="description" content="여성기업 확인서, 서류 3가지면 준비됩니다. 양식·예시 파일·발급 절차까지.">
 <link rel="canonical" href="https://wmftjddnjs9054-eng.github.io/ieum-guides/women-biz/">
-<meta property="og:type" content="website">
+<meta property="og:type" content="article">
 <meta property="og:site_name" content="이음">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="이음 · 여성기업확인서 신청 안내">
-<meta property="og:description" content="여성기업확인서, 서류 3가지면 준비됩니다. 양식과 작성 예시, 발급 절차까지.">
+<meta property="og:title" content="이음 · 여성기업 확인서 진행 안내">
+<meta property="og:description" content="여성기업 확인서, 서류 3가지면 준비됩니다. 양식·예시 파일·발급 절차까지.">
 <meta property="og:image" content="https://wmftjddnjs9054-eng.github.io/ieum-guides/women-biz/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://wmftjddnjs9054-eng.github.io/ieum-guides/women-biz/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="이음 · 여성기업확인서 신청 안내">
-<meta name="twitter:description" content="여성기업확인서, 서류 3가지면 준비됩니다. 양식과 작성 예시, 발급 절차까지.">
+<meta name="twitter:title" content="이음 · 여성기업 확인서 진행 안내">
+<meta name="twitter:description" content="여성기업 확인서, 서류 3가지면 준비됩니다. 양식·예시 파일·발급 절차까지.">
 <meta name="twitter:image" content="https://wmftjddnjs9054-eng.github.io/ieum-guides/women-biz/og.png">
 <style>
   :root {
@@ -34,6 +34,8 @@
     --line-soft: #EEF2F6;
     --tint: #FAF7F1;
     --tint-warn: #FDF5E8;
+    --tint-ok: #F1F8F2;
+    --ok: #1F7A45;
     --ground: #F6F8FB;
     --warn: #7A4C10;
   }
@@ -59,7 +61,7 @@
     padding-bottom: calc(8px + env(safe-area-inset-bottom));
   }
 
-  /* ── 상단 헤더 바 ─────────────────────────── */
+  /* ── 상단 슬림 고정바 ───────────────────────── */
   .topbar {
     position: sticky;
     top: 0;
@@ -67,22 +69,48 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    padding: 11px 18px;
-    background: rgba(255, 255, 255, 0.95);
+    gap: 8px;
+    min-height: 50px;
+    padding: 6px 14px;
+    background: rgba(255, 255, 255, 0.96);
     border-bottom: 1px solid var(--line);
     -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
   }
-  .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
-  .brand-logo { display: block; height: 34px; width: 34px; object-fit: contain; }
-  .brand-name { font-size: 16.5px; font-weight: 800; letter-spacing: -0.03em; color: var(--navy); }
-  .topbar-cat { font-size: 11.5px; font-weight: 600; color: var(--muted); letter-spacing: 0.01em; white-space: nowrap; }
+  .tb-back {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 11px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #FFFFFF;
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .tb-back:active { background: var(--tint); border-color: var(--gold-line); }
+  .brand { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .brand-logo { display: block; height: 26px; width: 26px; object-fit: contain; }
+  .brand-name { font-size: 15px; font-weight: 800; letter-spacing: -0.03em; color: var(--navy); }
+  .tb-step {
+    flex: 0 0 auto;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--sub);
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+  .tb-step b { color: var(--gold); font-weight: 800; }
 
   /* ── 다크 네이비 히어로 카드 ──────────────── */
   .hero {
-    margin: 16px 18px 0;
-    padding: 26px 22px;
+    margin: 14px 16px 0;
+    padding: 24px 20px;
     border-radius: 16px;
     background-color: var(--navy);
     background-image:
@@ -116,12 +144,41 @@
   .hero p { margin: 10px 0 0; font-size: 13.5px; line-height: 1.68; color: #CBD5E1; word-break: keep-all; }
   .hero p strong { color: #FFFFFF; font-weight: 700; }
 
+  /* ── 핵심 3줄 + 역할 구분 카드 ─────────────── */
+  .keycard {
+    margin: 12px 16px 0;
+    border: 1px solid #E3D6BC;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #FCF9F3 0%, #FFFFFF 100%);
+    overflow: hidden;
+  }
+  .kc-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 15px 8px; }
+  .kc-tag { font-size: 11.5px; font-weight: 800; letter-spacing: 0.05em; color: var(--gold); }
+  .kc-note { font-size: 11px; color: var(--muted); letter-spacing: 0.01em; }
+  .kc-list { list-style: none; margin: 0; padding: 0 15px 4px; }
+  .kc-list li { position: relative; padding: 7px 0 7px 20px; font-size: 14.5px; font-weight: 700; line-height: 1.55; color: var(--navy); letter-spacing: -0.015em; border-top: 1px dashed #EADFC8; }
+  .kc-list li:first-child { border-top: 0; }
+  .kc-list li::before { content: ""; position: absolute; left: 3px; top: 14px; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+  .roles { display: grid; grid-template-columns: 1fr; gap: 8px; padding: 10px 12px 12px; border-top: 1px solid #EEE3CE; background: rgba(184, 147, 82, 0.05); }
+  @media (min-width: 480px) { .roles { grid-template-columns: 1fr 1fr; } }
+  .role { border-radius: 11px; padding: 10px 12px; background: #FFFFFF; border: 1px solid var(--line); }
+  .role-h { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; letter-spacing: -0.01em; }
+  .role-i .role-h { color: var(--navy); }
+  .role-y .role-h { color: #7A5518; }
+  .role-h::before { content: ""; width: 8px; height: 8px; border-radius: 3px; flex: 0 0 8px; }
+  .role-i .role-h::before { background: var(--navy); }
+  .role-y .role-h::before { background: var(--gold); }
+  .role ul { list-style: none; margin: 7px 0 0; padding: 0; }
+  .role li { position: relative; padding: 2px 0 2px 11px; font-size: 12.5px; line-height: 1.55; color: var(--sub); }
+  .role li::before { content: "·"; position: absolute; left: 1px; top: 1px; color: var(--gold); font-weight: 800; }
+  .role-i li { color: #3D4A5D; }
+
   /* ── 앵커 칩 바 ───────────────────────────── */
   .chips {
     display: flex;
     gap: 8px;
     overflow-x: auto;
-    padding: 14px 18px 2px;
+    padding: 14px 16px 2px;
     margin: 0;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
@@ -131,7 +188,7 @@
     flex: 0 0 auto;
     display: inline-flex;
     align-items: center;
-    min-height: 36px;
+    min-height: 38px;
     padding: 0 13px;
     border: 1px solid var(--line);
     border-radius: 999px;
@@ -147,7 +204,7 @@
   .chips a:active { background: var(--tint); border-color: var(--gold-line); }
 
   /* ── 번호형 에디토리얼 섹션 ───────────────── */
-  .sec { padding: 26px 18px 0; scroll-margin-top: 68px; }
+  .sec { padding: 26px 16px 0; scroll-margin-top: 58px; }
   .sec + .sec { margin-top: 30px; border-top: 1px solid var(--line); padding-top: 26px; }
   .sec-head { display: flex; align-items: baseline; gap: 10px; padding-bottom: 11px; border-bottom: 1.5px solid var(--navy); }
   .sec-no { flex: 0 0 auto; color: var(--gold); font-size: 13px; font-weight: 800; letter-spacing: 0.03em; }
@@ -178,6 +235,9 @@
   .pt-title { display: block; margin: 0; font-size: 15.5px; font-weight: 800; color: var(--ink); line-height: 1.5; letter-spacing: -0.01em; }
   .pt-desc { margin: 3px 0 0; font-size: 14px; color: var(--sub); line-height: 1.68; }
   .pt-desc strong { color: var(--ink); }
+  .owner { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 5px; font-size: 10.5px; font-weight: 700; vertical-align: 1px; letter-spacing: 0.01em; }
+  .owner.own-i { background: #E8EEF8; color: var(--navy); }
+  .owner.own-y { background: #F6EBD6; color: #7A5518; }
 
   /* ── 원형 번호 스텝 (세로 연결선) ──────────── */
   .steps { list-style: none; margin: 8px 0 0; padding: 0; }
@@ -212,6 +272,8 @@
   .callout strong { color: var(--navy); font-weight: 800; }
   .callout.warn { background: var(--tint-warn); color: #5B3E14; }
   .callout.warn strong { color: #4A3008; }
+  .callout.ok { background: var(--tint-ok); color: #1D5233; border-left-color: var(--ok); }
+  .callout.ok strong { color: #164026; }
   .callout .cl { display: block; font-size: 11px; font-weight: 800; letter-spacing: 0.06em; color: var(--gold); margin-bottom: 3px; }
 
   /* ── 체크/불릿 리스트 ─────────────────────── */
@@ -230,6 +292,11 @@
   /* 인용/답변 예시 */
   .quote { margin: 10px 0 0; padding: 12px 15px; background: var(--ground); border-left: 2px solid #D5C3A2; border-radius: 0 8px 8px 0; font-size: 14px; line-height: 1.7; color: #2B3548; }
   .quote + .quote { margin-top: 8px; }
+  .quote.bad { background: #FBF3EE; border-left-color: #D89B6A; }
+  .quote.good { background: #F2F8F4; border-left-color: #6DA987; }
+  .q-cap { display: block; margin: 12px 0 0; font-size: 11.5px; font-weight: 800; letter-spacing: 0.04em; color: var(--gold); }
+  .q-cap.bad { color: #B45309; }
+  .q-cap.good { color: var(--ok); }
 
   /* ── 아코디언 (details) ───────────────────── */
   .accs { margin: 8px 0 0; border-top: 1px solid var(--line-soft); }
@@ -251,7 +318,6 @@
   .acc-body .quote:first-child { margin-top: 0; }
   .acc-body ul { margin: 6px 0 0; padding-left: 17px; }
   .acc-body li + li { margin-top: 2px; }
-  .acc-body ul + p, .acc-body .sec-gap { margin-top: 9px; }
 
   /* ── 인터랙티브 체크리스트 ─────────────────── */
   .checklist { margin: 14px 0 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #FFFFFF; }
@@ -269,38 +335,41 @@
   .cl-text { flex: 1; min-width: 0; }
   .cl-text strong { display: block; font-size: 14.5px; font-weight: 700; line-height: 1.5; color: var(--ink); }
   .cl-text small { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.55; color: var(--sub); }
+  .cl-tag { display: inline-block; margin-right: 6px; padding: 1px 6px; border-radius: 5px; font-size: 10.5px; font-weight: 800; vertical-align: 2px; letter-spacing: 0.01em; }
+  .cl-tag.i { background: #E8EEF8; color: var(--navy); }
+  .cl-tag.y { background: #F6EBD6; color: #7A5518; }
   .cl-item[aria-pressed="true"] strong { color: var(--muted); }
   .cl-item[aria-pressed="true"] small { color: #A7B2C1; }
 
   /* ── 이미지 갤러리 ─────────────────────────── */
   .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 10px; margin: 14px 0 0; }
   .gallery.one { grid-template-columns: 1fr; }
+  .gallery.three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .shot { margin: 0; min-width: 0; }
   .shot-btn { display: block; width: 100%; padding: 6px; background: #FFFFFF; border: 1px solid var(--line); border-radius: 10px; cursor: zoom-in; -webkit-tap-highlight-color: transparent; }
   .shot-btn:active { border-color: var(--gold-line); }
   .shot-btn img { display: block; width: 100%; height: auto; border-radius: 4px; }
   .shot figcaption { margin-top: 6px; font-size: 12px; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+  .shot-cap { margin: 10px 0 0; font-size: 12px; color: var(--muted); }
 
   /* ── 첨부파일 안내 박스 ────────────────────── */
   .files { margin: 14px 0 0; padding: 4px 14px 10px; border: 1px solid var(--line); border-radius: 14px; background: #FFFFFF; }
   .files-cap { margin: 10px 0 0; font-size: 11.5px; font-weight: 800; letter-spacing: 0.04em; color: var(--gold); }
-  .file { display: flex; gap: 11px; align-items: flex-start; padding: 11px 0; border-bottom: 1px solid var(--line-soft); }
+  .file { display: flex; gap: 11px; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--line-soft); text-decoration: none; color: inherit; }
   .file:last-of-type { border-bottom: 0; }
-  .file-ic { flex: 0 0 34px; width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--line); background: var(--ground); color: var(--navy); font-size: 9px; font-weight: 800; letter-spacing: 0.02em; display: inline-flex; align-items: center; justify-content: center; margin-top: 1px; }
+  .file-ic { flex: 0 0 40px; width: 40px; height: 40px; border-radius: 9px; border: 1px solid var(--line); background: var(--ground); color: var(--navy); font-size: 9.5px; font-weight: 800; letter-spacing: 0.02em; display: inline-flex; align-items: center; justify-content: center; }
   .file-body { flex: 1; min-width: 0; }
   .file-name { display: block; font-size: 13.5px; font-weight: 700; color: var(--ink); line-height: 1.5; }
   .file-desc { display: block; margin-top: 2px; font-size: 12.5px; color: var(--sub); line-height: 1.55; }
+  .file-go { flex: 0 0 auto; color: var(--gold); font-size: 12px; font-weight: 800; }
+  a.file:active .file-ic { border-color: var(--gold-line); background: var(--tint); }
   .files-note { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
 
   /* ── 링크 ─────────────────────────────────── */
-  .linkbox { display: block; margin: 10px 0 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--ground); color: var(--navy); font-size: 13px; font-weight: 600; line-height: 1.55; text-decoration: none; word-break: break-all; }
-  .linkbox:active { border-color: var(--gold-line); }
   .linkrows { display: flex; flex-direction: column; gap: 8px; margin: 12px 0 0; }
   .linkrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: #FFFFFF; color: var(--navy); font-size: 14px; font-weight: 700; text-decoration: none; }
   .linkrow .lr-go { flex: 0 0 auto; font-size: 12px; font-weight: 700; color: var(--gold); }
   .linkrow:active { border-color: var(--gold-line); background: var(--tint); }
-  .emailbox { margin: 10px 0 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--ground); font-size: 13px; color: var(--sub); }
-  .emailbox strong { color: var(--navy); font-weight: 700; word-break: break-all; }
 
   /* ── 기관 유형 카드 (직접자금 / 간접자금) ───── */
   .typecard { margin: 14px 0 0; padding: 17px 16px; border: 1px solid var(--line); border-radius: 14px; background: #FFFFFF; }
@@ -311,19 +380,15 @@
   .typecard.dark .tc-chip { color: var(--gold-bright); }
   .typecard p { margin: 7px 0 0; font-size: 14px; line-height: 1.68; color: var(--sub); }
   .typecard.dark p { color: #CBD5E1; }
-  .typecard ul { margin: 8px 0 0; padding: 0 0 0 16px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; line-height: 1.65; color: var(--sub); }
-  .typecard.dark ul { color: #CBD5E1; }
   .typecard strong { color: var(--ink); font-weight: 700; }
   .typecard.dark strong { color: #FFFFFF; }
   .tc-flow { margin-top: 11px; padding: 9px 12px; border-left: 3px solid var(--gold); border-radius: 0 8px 8px 0; background: var(--tint); font-size: 13.5px; font-weight: 800; color: var(--navy); text-align: center; letter-spacing: -0.01em; }
   .typecard.dark .tc-flow { background: rgba(255, 255, 255, 0.08); color: #FFFFFF; }
 
-  /* ── 태그 그리드 ───────────────────────────── */
+  /* ── 태그 그리드 / 비교 카드 ───────────────── */
   .tags { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 12px 0 0; }
   .tag { padding: 11px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--ground); font-size: 13.5px; font-weight: 700; color: var(--navy); text-align: center; line-height: 1.4; }
   .tag small { display: block; margin-top: 2px; font-size: 11.5px; font-weight: 500; color: var(--sub); }
-
-  /* ── 비교 카드 ─────────────────────────────── */
   .compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 14px 0 0; }
   .cmp { padding: 16px 10px; border-radius: 14px; border: 1px solid var(--line); background: var(--ground); text-align: center; }
   .cmp.dark { background: var(--navy); border-color: var(--navy); }
@@ -331,9 +396,19 @@
   .cmp.dark .cmp-label { color: rgba(255, 255, 255, 0.72); }
   .cmp-val { display: block; margin-top: 6px; font-size: 18px; font-weight: 800; letter-spacing: -0.03em; color: var(--navy); line-height: 1.35; }
   .cmp.dark .cmp-val { color: #FFFFFF; }
+  .fnotes { margin: 12px 0 0; font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+  /* ── 이전/다음 안내자료 ──────────────────── */
+  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 30px 16px 0; }
+  .pg { display: flex; flex-direction: column; gap: 3px; min-height: 66px; padding: 12px 13px; border: 1px solid var(--line); border-radius: 13px; background: #FFFFFF; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+  .pg:active { border-color: var(--gold-line); background: var(--tint); }
+  .pg-k { font-size: 11px; font-weight: 800; color: var(--gold); letter-spacing: 0.02em; }
+  .pg-t { font-size: 13px; font-weight: 700; color: var(--navy); line-height: 1.45; letter-spacing: -0.01em; }
+  .pg.next { text-align: right; align-items: flex-end; }
+  .pg.all { grid-column: span 2; align-items: center; text-align: center; }
 
   /* ── 푸터 ─────────────────────────────────── */
-  .foot { margin-top: 38px; padding: 30px 18px calc(34px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--ground); text-align: center; }
+  .foot { margin-top: 38px; padding: 30px 16px calc(34px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--ground); text-align: center; }
   .foot-logo { display: inline-block; height: 30px; width: 30px; object-fit: contain; opacity: 0.92; }
   .foot-main { margin: 10px 0 0; font-size: 13.5px; font-weight: 700; color: var(--navy); line-height: 1.6; }
   .foot-sub { margin: 6px 0 0; font-size: 12px; color: var(--muted); line-height: 1.6; }
@@ -351,111 +426,132 @@
     .hero h1 { font-size: 26px; }
     .sec-title { font-size: 19px; }
   }
-
-  /* ── 상단바: 안내자료실 전체보기 링크 ─── */
-  .topbar-right { display: flex; align-items: center; gap: 9px; min-width: 0; }
-  .topbar-home {
-    display: inline-flex; align-items: center; white-space: nowrap;
-    padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px;
-    background: #FFFFFF; color: var(--navy);
-    font-size: 11.5px; font-weight: 700; letter-spacing: -0.01em; text-decoration: none;
-    -webkit-tap-highlight-color: transparent;
-  }
-  .topbar-home:active { background: var(--tint); border-color: var(--gold-line); }
-  @media (max-width: 359px) { .topbar-cat { display: none; } }
-
 </style>
 </head>
 <body>
 <div class="page">
   <header class="topbar">
+    <a class="tb-back" href="../" aria-label="전체 안내자료">← 전체</a>
     <div class="brand">
       <img class="brand-logo" src="ieum_logo.png" alt="이음 로고">
       <span class="brand-name">이음</span>
     </div>
-    <div class="topbar-right"><a class="topbar-home" href="../" aria-label="안내자료실 전체보기">← 안내자료실 전체보기</a><span class="topbar-cat">계약업체 안내사항</span></div>
+    <span class="tb-step">계약업체 <b>04</b> / 06</span>
   </header>
 
   <section class="hero">
     <div class="hero-top">
-      <span class="hero-badge">여성기업확인서 · 신청</span>
+      <span class="hero-badge">여성기업 확인서 · 신청</span>
     </div>
-    <h1>여성기업확인서,<br>서류 3가지면 준비됩니다</h1>
-    <p>양식과 작성 예시까지 함께 드립니다. 생각보다 어렵지 않습니다.</p>
+    <h1>여성기업 확인서,<br>생각보다 어렵지 않습니다</h1>
+    <p>준비 서류 3가지와 예시 파일을 함께 드립니다. 예시대로 작성하시면 됩니다.</p>
   </section>
 
+<section class="keycard" aria-label="이 페이지 핵심 3줄">
+  <div class="kc-head"><span class="kc-tag">이 페이지 핵심 3줄</span><span class="kc-note">5초 만에 파악</span></div>
+  <ul class="kc-list"><li>신청 서류 3종과 예시 파일을 모두 아래에서 받아가시면 됩니다</li><li>작성한 서류를 소통방에 올려주시면 온라인 신청은 이음이 진행합니다</li><li>현장조사가 잡히면 일정과 준비 사항을 이음이 미리 안내드립니다</li></ul>
+  <div class="roles">
+    <div class="role role-i"><div class="role-h">이음이 하는 일</div><ul><li>온라인 신청 진행</li><li>제출 서류 확인 · 보완</li><li>현장조사 일정·준비 안내</li><li>확인서를 자금 계획과 묶어 활용</li></ul></div>
+    <div class="role role-y"><div class="role-h">대표님 1분 확인</div><ul><li>신청기업 현황서 · 현장조사 면담확인서 작성 후 소통방에 업로드</li><li>4대보험 사업장 가입자명부 준비(또는 대체 서류)</li><li>현장조사 시 응대(조사가 나오는 경우)</li></ul></div>
+  </div>
+</section>
+
 <nav class="chips" aria-label="섹션 바로가기">
-  <a href="#sec-01"><span class="cn">01</span>준비 서류</a>
-  <a href="#sec-02"><span class="cn">02</span>작성 방법</a>
-  <a href="#sec-03"><span class="cn">03</span>발급 절차</a>
-  <a href="#sec-04"><span class="cn">04</span>한글파일 안내</a>
-  <a href="#sec-05"><span class="cn">05</span>준비 체크리스트</a>
+  <a href="#sec-01"><span class="cn">01</span>받아두면 좋은 이유</a>
+  <a href="#sec-02"><span class="cn">02</span>준비 서류 3가지</a>
+  <a href="#sec-03"><span class="cn">03</span>작성 예시</a>
+  <a href="#sec-04"><span class="cn">04</span>발급 절차</a>
+  <a href="#sec-05"><span class="cn">05</span>자주 묻는 질문</a>
+  <a href="#sec-06"><span class="cn">06</span>체크리스트</a>
 </nav>
   <main>
     <section class="sec" id="sec-01">
-      <div class="sec-head"><span class="sec-no">01</span><h2 class="sec-title">준비 서류 (총 3가지)</h2></div>
-<p class="sec-lead">대표님, 여성기업확인서 발급을 위한 내용을 전달드립니다. 방법은 생각보다 어렵지 않습니다. 대표님께서 준비하셔야 할 서류는 <strong>총 3가지</strong>입니다.</p>
-<ol class="points">
-  <li class="point"><span class="pt-no">1</span><div class="pt-body"><span class="pt-title">신청기업 현황서</span><p class="pt-desc">양식 파일을 작성해 주세요.</p></div></li>
-  <li class="point"><span class="pt-no">2</span><div class="pt-body"><span class="pt-title">여성기업 현장조사 면담확인서</span><p class="pt-desc">양식 파일을 작성해 주세요.</p></div></li>
-  <li class="point"><span class="pt-no">3</span><div class="pt-body"><span class="pt-title">4대보험 사업장 가입자명부 제출 방법</span><p class="pt-desc">제출이 어려운 경우를 위한 대체 서류 안내입니다.</p></div></li>
-</ol>
-<div class="files">
-  <div class="files-cap">준비 서류 양식 파일</div>
-    <div class="file"><span class="file-ic" aria-hidden="true">PDF</span><span class="file-body"><span class="file-name">여성기업_신청기업_현황서.pdf</span><span class="file-desc">신청기업 현황서</span></span></div>
-    <div class="file"><span class="file-ic" aria-hidden="true">PDF</span><span class="file-body"><span class="file-name">여성기업_현장조사_면담확인서.pdf</span><span class="file-desc">여성기업 현장조사 면담확인서</span></span></div>
-    <div class="file"><span class="file-ic" aria-hidden="true">PDF</span><span class="file-body"><span class="file-name">4대보험 사업장 가입자명부 제출 안내</span><span class="file-desc">가입자명부 제출이 불가한 기업의 대체 서류 제출 안내</span></span></div>
-  <p class="files-note">위 파일은 담당자가 카톡으로 별도 전달드립니다.</p>
-</div>
+      <div class="sec-head"><span class="sec-no">01</span><h2 class="sec-title">왜 받아두면 좋을까요</h2></div>
+<p class="sec-lead">여성기업 확인서는 일부 정책자금에서 우대 대상이 되고, 정부지원사업·공공 판로에서도 쓰일 수 있습니다. 이음은 확인서를 자금 계획과 함께 묶어서 활용합니다.</p><div class="tags"><div class="tag">3가지<small>대표님이 준비할 서류</small></div><div class="tag">4단계<small>작성부터 발급까지</small></div><div class="tag" style="grid-column: span 2;">우대<small>일부 자금 우대 대상 가능</small></div></div><p class="fnotes">※ 우대 여부와 내용은 자금·공고마다 다르며, 해당 시 담당자가 안내드립니다.</p>
     </section>
 
     <section class="sec" id="sec-02">
-      <div class="sec-head"><span class="sec-no">02</span><h2 class="sec-title">서류 작성 방법</h2></div>
-<p class="sec-lead">대표님들께서 <strong>작성하시기 편하도록 ‘예시 파일’도 함께 전달</strong>드립니다. 예시 파일을 참고해서 작성하시면 생각보다 쉽고 빠르게 작성하실 수 있습니다.</p>
-<div class="files">
-  <div class="files-cap">예시 파일</div>
-    <div class="file"><span class="file-ic" aria-hidden="true">PDF</span><span class="file-body"><span class="file-name">여성기업 진행 방법 예시.pdf</span><span class="file-desc">작성 예시 파일</span></span></div>
-  <p class="files-note">위 파일은 담당자가 카톡으로 별도 전달드립니다.</p>
+      <div class="sec-head"><span class="sec-no">02</span><h2 class="sec-title">준비 서류 3가지</h2></div>
+<p class="sec-lead">아래 파일을 눌러 받아 주세요. 양식은 그대로 쓰시면 됩니다.</p><ol class="points">
+  <li class="point"><span class="pt-no">1</span><div class="pt-body"><span class="pt-title">신청기업 현황서</span><p class="pt-desc">아래 한글 파일을 받아 작성해 주세요.</p></div></li>
+  <li class="point"><span class="pt-no">2</span><div class="pt-body"><span class="pt-title">여성기업 현장조사 면담확인서</span><p class="pt-desc">양식을 받아 작성해 주세요.</p></div></li>
+  <li class="point"><span class="pt-no">3</span><div class="pt-body"><span class="pt-title">4대보험 사업장 가입자명부</span><p class="pt-desc">가입자명부를 낼 수 없는 경우 대체 서류 안내를 확인해 주세요.</p></div></li>
+</ol><div class="files">
+  <div class="files-cap">📎 첨부파일 · 받아서 작성해 주세요</div>
+    <a class="file" href="files/women-application.pdf" download><span class="file-ic" aria-hidden="true">PDF</span><span class="file-body"><span class="file-name">여성기업_신청기업_현황서.pdf</span><span class="file-desc">신청기업 현황서 (PDF · 출력용)</span></span><span class="file-go">받기 ↓</span></a>
+    <a class="file" href="files/women-application.hwp" download><span class="file-ic" aria-hidden="true">HWP</span><span class="file-body"><span class="file-name">신청기업현황서.hwp</span><span class="file-desc">신청기업 현황서 (한글 파일 · 작성용)</span></span><span class="file-go">받기 ↓</span></a>
+    <a class="file" href="files/women-interview.pdf" download><span class="file-ic" aria-hidden="true">PDF</span><span class="file-body"><span class="file-name">여성기업_현장조사_면담확인서.pdf</span><span class="file-desc">현장조사 면담확인서 양식</span></span><span class="file-go">받기 ↓</span></a>
+    <a class="file" href="files/women-insurance-guide.pdf" download><span class="file-ic" aria-hidden="true">PDF</span><span class="file-body"><span class="file-name">4대사회보험_가입자명부_대체서류_안내.pdf</span><span class="file-desc">가입자명부 제출이 어려운 경우 대체 서류 안내</span></span><span class="file-go">받기 ↓</span></a>
+  <p class="files-note">파일을 받을 수 없는 경우 소통방에 말씀 주시면 바로 보내드립니다.</p>
 </div>
-<p>작성하시다가 <strong>어려운 부분이나 헷갈리는 부분이 있으시면 언제든지 문의</strong> 주세요.</p>
     </section>
 
     <section class="sec" id="sec-03">
-      <div class="sec-head"><span class="sec-no">03</span><h2 class="sec-title">여성기업확인서 발급 절차</h2></div>
-<p class="sec-lead">여성기업확인서는 아래 절차로 진행됩니다.</p>
-<ol class="steps">
-  <li class="step"><span class="step-no">1</span><div class="step-body"><h3 class="step-title">서류 작성</h3><p class="step-desc">준비 서류 3가지를 작성해 주세요.</p></div></li>
-  <li class="step"><span class="step-no">2</span><div class="step-body"><h3 class="step-title">여성기업 온라인 신청</h3><p class="step-desc">작성한 서류로 온라인 신청을 진행합니다.</p></div></li>
-  <li class="step"><span class="step-no">3</span><div class="step-body"><h3 class="step-title">현장조사 진행</h3><p class="step-desc">하지 않을 수도 있습니다.</p></div></li>
-  <li class="step"><span class="step-no">4</span><div class="step-body"><h3 class="step-title">여성기업 확인서 발급</h3><p class="step-desc">최종 확인서가 발급됩니다.</p></div></li>
-</ol>
-<div class="callout">보통 <strong>현장조사 이후</strong> 최종 발급이 진행됩니다.</div>
+      <div class="sec-head"><span class="sec-no">03</span><h2 class="sec-title">작성 예시</h2></div>
+<p class="sec-lead">처음 쓰시는 분도 예시 파일을 보고 그대로 따라 쓰시면 금방 끝납니다.</p><div class="files">
+  <div class="files-cap">📎 작성 예시</div>
+    <a class="file" href="files/women-example.pdf" download><span class="file-ic" aria-hidden="true">PDF</span><span class="file-body"><span class="file-name">여성기업 작성 예시 보기</span><span class="file-desc">항목별로 어떻게 쓰는지 예시가 들어 있습니다</span></span><span class="file-go">받기 ↓</span></a>
+</div><div class="callout">예시 그대로 따라 쓰셔도 됩니다. <strong>어떻게 쓸지 헷갈리는 항목은 소통방에 사진만 올려주시면 이음이 문장을 다듬어 드립니다.</strong></div>
     </section>
 
     <section class="sec" id="sec-04">
-      <div class="sec-head"><span class="sec-no">04</span><h2 class="sec-title">추가 안내 — 한글파일(HWP)</h2></div>
-<p class="sec-lead">한글파일(HWP)로 받기 원하시는 분들을 위해, 컴퓨터로 작성할 수 있는 한글파일도 함께 안내드립니다.</p>
-<div class="files">
-  <div class="files-cap">한글파일 (HWP)</div>
-    <div class="file"><span class="file-ic" aria-hidden="true">HWP</span><span class="file-body"><span class="file-name">신청기업현황서.hwp</span><span class="file-desc">컴퓨터로 작성할 수 있는 신청기업 현황서</span></span></div>
-  <p class="files-note">위 파일은 담당자가 카톡으로 별도 전달드립니다.</p>
-</div>
-<div class="callout">대표님께서 <strong>편하게 진행하실 수 있도록</strong> 최대한 쉽게 안내드리겠습니다.</div>
+      <div class="sec-head"><span class="sec-no">04</span><h2 class="sec-title">발급 절차</h2></div>
+<ol class="steps">
+  <li class="step"><span class="step-no">1</span><div class="step-body"><h3 class="step-title">서류 작성</h3><p class="step-desc">예시를 보고 작성해 소통방에 올려 주세요.</p></div></li>
+  <li class="step"><span class="step-no">2</span><div class="step-body"><h3 class="step-title">온라인 신청</h3><p class="step-desc">작성하신 서류로 <strong>이음이 신청을 진행</strong>합니다. 막히는 부분은 이음이 함께합니다.</p></div></li>
+  <li class="step"><span class="step-no">3</span><div class="step-body"><h3 class="step-title">현장조사</h3><p class="step-desc">조사가 나오는 경우 일정과 준비 사항을 미리 안내드립니다. (생략되는 경우도 있습니다)</p></div></li>
+  <li class="step"><span class="step-no">4</span><div class="step-body"><h3 class="step-title">확인서 발급</h3><p class="step-desc">보통 현장조사 이후 최종 발급됩니다.</p></div></li>
+</ol>
     </section>
 
     <section class="sec" id="sec-05">
-      <div class="sec-head"><span class="sec-no">05</span><h2 class="sec-title">준비 체크리스트</h2></div>
-<p class="sec-lead">준비되신 항목을 하나씩 눌러 확인해 보세요.</p>
-<div class="checklist" data-id="women-biz">
-  <div class="cl-head"><span class="cl-count">완료 <b>0</b> / 4</span><button type="button" class="cl-reset">초기화</button></div>
-  <div class="cl-list">
-    <button type="button" class="cl-item" data-k="1" aria-pressed="false"><span class="cl-box" aria-hidden="true"></span><span class="cl-text"><strong>신청기업 현황서를 작성했다</strong><small>양식 파일의 빈칸을 채워 주세요.</small></span></button>
-    <button type="button" class="cl-item" data-k="2" aria-pressed="false"><span class="cl-box" aria-hidden="true"></span><span class="cl-text"><strong>여성기업 현장조사 면담확인서를 작성했다</strong><small>양식 파일의 빈칸을 채워 주세요.</small></span></button>
-    <button type="button" class="cl-item" data-k="3" aria-pressed="false"><span class="cl-box" aria-hidden="true"></span><span class="cl-text"><strong>4대보험 사업장 가입자명부 제출 방법을 확인했다</strong><small>제출이 어려운 경우 대체 서류 안내를 확인해 주세요.</small></span></button>
-    <button type="button" class="cl-item" data-k="4" aria-pressed="false"><span class="cl-box" aria-hidden="true"></span><span class="cl-text"><strong>예시 파일을 참고해 작성 내용을 점검했다</strong></span></button>
+      <div class="sec-head"><span class="sec-no">05</span><h2 class="sec-title">자주 묻는 질문</h2></div>
+<div class="accs">
+<details class="acc">
+  <summary><span class="acc-qm">Q.</span><span class="acc-title">현장조사는 꼭 나오나요?</span><span class="acc-ic" aria-hidden="true"></span></summary>
+  <div class="acc-body">
+<p>조사가 나오는 경우 일정과 준비 사항을 미리 안내드립니다. 생략되는 경우도 있습니다.</p>
   </div>
+</details>
+<details class="acc">
+  <summary><span class="acc-qm">Q.</span><span class="acc-title">4대보험 가입자명부를 낼 수 없으면요?</span><span class="acc-ic" aria-hidden="true"></span></summary>
+  <div class="acc-body">
+<p>가입자명부를 낼 수 없는 경우를 위한 대체 서류 안내 파일을 함께 드립니다. 해당 파일을 확인해 주세요.</p>
+  </div>
+</details>
+<details class="acc">
+  <summary><span class="acc-qm">Q.</span><span class="acc-title">서류를 쓰다가 막히면요?</span><span class="acc-ic" aria-hidden="true"></span></summary>
+  <div class="acc-body">
+<p>예시 파일을 보고 그대로 따라 쓰시면 됩니다. 그래도 헷갈리면 소통방에 올려주세요. 이음이 다듬어 드립니다.</p>
+  </div>
+</details>
+<details class="acc">
+  <summary><span class="acc-qm">Q.</span><span class="acc-title">우대 금액은 얼마인가요?</span><span class="acc-ic" aria-hidden="true"></span></summary>
+  <div class="acc-body">
+<p>우대 여부와 내용은 자금·공고마다 다릅니다. 해당 시 담당자가 안내드립니다.</p>
+  </div>
+</details>
 </div>
     </section>
+
+    <section class="sec" id="sec-06">
+      <div class="sec-head"><span class="sec-no">06</span><h2 class="sec-title">1분 확인 체크리스트</h2></div>
+<p class="sec-lead">체크박스를 누르면 완료 표시가 저장됩니다. <strong>이음 진행</strong>은 이음이 챙기고, <strong>대표님 확인</strong>만 표시해 두시면 됩니다.</p><div class="checklist" data-id="main">
+  <div class="cl-head"><span class="cl-count">완료 <b>0</b> / 6</span><button type="button" class="cl-reset">초기화</button></div>
+  <div class="cl-list">
+    <button type="button" class="cl-item" data-k="1" aria-pressed="false"><span class="cl-box" aria-hidden="true"></span><span class="cl-text"><strong><span class="cl-tag y">대표님 확인</span>신청기업 현황서 작성</strong><small>한글 파일로 작성 후 소통방에 업로드</small></span></button>
+    <button type="button" class="cl-item" data-k="2" aria-pressed="false"><span class="cl-box" aria-hidden="true"></span><span class="cl-text"><strong><span class="cl-tag y">대표님 확인</span>여성기업 현장조사 면담확인서 작성</strong></span></button>
+    <button type="button" class="cl-item" data-k="3" aria-pressed="false"><span class="cl-box" aria-hidden="true"></span><span class="cl-text"><strong><span class="cl-tag y">대표님 확인</span>4대보험 사업장 가입자명부 준비</strong><small>어려우면 대체 서류 안내 확인</small></span></button>
+    <button type="button" class="cl-item" data-k="4" aria-pressed="false"><span class="cl-box" aria-hidden="true"></span><span class="cl-text"><strong><span class="cl-tag i">이음 진행</span>온라인 신청 진행</strong><small>작성 서류 확인 후 이음이 진행</small></span></button>
+    <button type="button" class="cl-item" data-k="5" aria-pressed="false"><span class="cl-box" aria-hidden="true"></span><span class="cl-text"><strong><span class="cl-tag i">이음 진행</span>현장조사 일정 · 준비 안내</strong><small>조사가 나오는 경우</small></span></button>
+    <button type="button" class="cl-item" data-k="6" aria-pressed="false"><span class="cl-box" aria-hidden="true"></span><span class="cl-text"><strong><span class="cl-tag i">이음 진행</span>확인서 발급 확인 · 자금 계획 연결</strong></span></button>
+  </div>
+</div><p class="fnotes">※ 이 페이지에서 체크한 내용은 이 기기에만 저장됩니다.</p>
+    </section>
+<nav class="pager" aria-label="이전·다음 안내자료">
+  <a class="pg pg-prev" href="../cert-no/"><span class="pg-k">← 이전 안내</span><span class="pg-t">서류 안내 (인증서 미전달 대표님)</span></a>
+  <a class="pg pg-next" href="../why-hard/"><span class="pg-k">다음 안내 →</span><span class="pg-t">정책자금, 무엇이 가장 어려울까</span></a>
+</nav>
   </main>
 
   <footer class="foot">
@@ -474,7 +570,7 @@
 
 <script>
 (function () {
-  var PAGE = 'guide-women-biz';
+  var PAGE = 'women-biz';
   var mem = {};
 
   function storeGet(k) {
@@ -492,7 +588,7 @@
 
   document.querySelectorAll('.checklist').forEach(function (cl) {
     var id = cl.getAttribute('data-id') || 'check';
-    var key = 'ieum-guide:' + PAGE + ':' + id;
+    var key = 'ieum-guide-v3:' + PAGE + ':' + id;
     var items = Array.prototype.slice.call(cl.querySelectorAll('.cl-item'));
     var countEl = cl.querySelector('.cl-count b');
     var resetBtn = cl.querySelector('.cl-reset');

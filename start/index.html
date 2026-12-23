@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<title>이음 · 이음 안내사항 (계약 직후 필독)</title>
+<meta name="description" content="계약 직후 첫 5일. 대표님이 하실 일과 이음이 맡는 일을 한눈에 정리했습니다.">
+<link rel="canonical" href="https://wmftjddnjs9054-eng.github.io/ieum-guides/start/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="이음">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="이음 · 이음 안내사항 (계약 직후 필독)">
+<meta property="og:description" content="계약 직후 첫 5일. 대표님이 하실 일과 이음이 맡는 일을 한눈에 정리했습니다.">
+<meta property="og:image" content="https://wmftjddnjs9054-eng.github.io/ieum-guides/start/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://wmftjddnjs9054-eng.github.io/ieum-guides/start/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="이음 · 이음 안내사항 (계약 직후 필독)">
+<meta name="twitter:description" content="계약 직후 첫 5일. 대표님이 하실 일과 이음이 맡는 일을 한눈에 정리했습니다.">
+<meta name="twitter:image" content="https://wmftjddnjs9054-eng.github.io/ieum-guides/start/og.png">
+<style>
+  :root {
+    --navy: #0A1F44;
+    --navy-2: #0F2B5B;
+    --gold: #B89352;
+    --gold-bright: #E5C880;
+    --gold-line: #C8A252;
+    --ink: #1A2233;
+    --sub: #5B6779;
+    --muted: #8A97A8;
+    --line: #E2E8F0;
+    --line-soft: #EEF2F6;
+    --tint: #FAF7F1;
+    --tint-warn: #FDF5E8;
+    --tint-ok: #F1F8F2;
+    --ok: #1F7A45;
+    --ground: #F6F8FB;
+    --warn: #7A4C10;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: #EDF1F6;
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.62;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body.lb-open { overflow: hidden; }
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    min-height: 100vh;
+    background: #FFFFFF;
+    box-shadow: 0 0 44px rgba(10, 31, 68, 0.07);
+    padding-bottom: calc(8px + env(safe-area-inset-bottom));
+  }
+
+  /* ── 상단 슬림 고정바 ───────────────────────── */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 50px;
+    padding: 6px 14px;
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid var(--line);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+  .tb-back {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 11px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #FFFFFF;
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .tb-back:active { background: var(--tint); border-color: var(--gold-line); }
+  .brand { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .brand-logo { display: block; height: 26px; width: 26px; object-fit: contain; }
+  .brand-name { font-size: 15px; font-weight: 800; letter-spacing: -0.03em; color: var(--navy); }
+  .tb-step {
+    flex: 0 0 auto;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--sub);
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+  .tb-step b { color: var(--gold); font-weight: 800; }
+
+  /* ── 다크 네이비 히어로 카드 ──────────────── */
+  .hero {
+    margin: 14px 16px 0;
+    padding: 24px 20px;
+    border-radius: 16px;
+    background-color: var(--navy);
+    background-image:
+      radial-gradient(120% 90% at 100% 0%, rgba(184, 147, 82, 0.22) 0%, rgba(184, 147, 82, 0) 56%),
+      linear-gradient(160deg, #0A1F44 0%, #0C254F 100%);
+    color: #FFFFFF;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .hero-badge {
+    display: inline-block;
+    border: 1px solid var(--gold-line);
+    border-radius: 6px;
+    padding: 3px 9px;
+    color: var(--gold-bright);
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.45;
+    letter-spacing: 0.01em;
+  }
+  .hero-hint { font-size: 10.5px; color: rgba(255, 255, 255, 0.42); letter-spacing: 0.01em; white-space: nowrap; }
+  .hero h1 {
+    margin: 14px 0 0;
+    font-size: 23px;
+    font-weight: 800;
+    line-height: 1.32;
+    letter-spacing: -0.03em;
+    word-break: keep-all;
+  }
+  .hero p { margin: 10px 0 0; font-size: 13.5px; line-height: 1.68; color: #CBD5E1; word-break: keep-all; }
+  .hero p strong { color: #FFFFFF; font-weight: 700; }
+
+  /* ── 핵심 3줄 + 역할 구분 카드 ─────────────── */
+  .keycard {
+    margin: 12px 16px 0;
+    border: 1px solid #E3D6BC;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #FCF9F3 0%, #FFFFFF 100%);
+    overflow: hidden;
+  }
+  .kc-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 15px 8px; }
+  .kc-tag { font-size: 11.5px; font-weight: 800; letter-spacing: 0.05em; color: var(--gold); }
+  .kc-note { font-size: 11px; color: var(--muted); letter-spacing: 0.01em; }
+  .kc-list { list-style: none; margin: 0; padding: 0 15px 4px; }
+  .kc-list li { position: relative; padding: 7px 0 7px 20px; font-size: 14.5px; font-weight: 700; line-height: 1.55; color: var(--navy); letter-spacing: -0.015em; border-top: 1px dashed #EADFC8; }
+  .kc-list li:first-child { border-top: 0; }
+  .kc-list li::before { content: ""; position: absolute; left: 3px; top: 14px; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+  .roles { display: grid; grid-template-columns: 1fr; gap: 8px; padding: 10px 12px 12px; border-top: 1px solid #EEE3CE; background: rgba(184, 147, 82, 0.05); }
+  @media (min-width: 480px) { .roles { grid-template-columns: 1fr 1fr; } }
+  .role { border-radius: 11px; padding: 10px 12px; background: #FFFFFF; border: 1px solid var(--line); }
+  .role-h { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; letter-spacing: -0.01em; }
+  .role-i .role-h { color: var(--navy); }
+  .role-y .role-h { color: #7A5518; }
+  .role-h::before { content: ""; width: 8px; height: 8px; border-radius: 3px; flex: 0 0 8px; }
+  .role-i .role-h::before { background: var(--navy); }
+  .role-y .role-h::before { background: var(--gold); }
+  .role ul { list-style: none; margin: 7px 0 0; padding: 0; }
+  .role li { position: relative; padding: 2px 0 2px 11px; font-size: 12.5px; line-height: 1.55; color: var(--sub); }
+  .role li::before { content: "·"; position: absolute; left: 1px; top: 1px; color: var(--gold); font-weight: 800; }
+  .role-i li { color: #3D4A5D; }
+
+  /* ── 앵커 칩 바 ───────────────────────────── */
+  .chips {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 14px 16px 2px;
+    margin: 0;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chips a {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    min-height: 38px;
+    padding: 0 13px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #FFFFFF;
+    color: var(--navy);
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .chips a .cn { color: var(--gold); margin-right: 5px; font-weight: 800; }
+  .chips a:active { background: var(--tint); border-color: var(--gold-line); }
+
+  /* ── 번호형 에디토리얼 섹션 ───────────────── */
+  .sec { padding: 26px 16px 0; scroll-margin-top: 58px; }
+  .sec + .sec { margin-top: 30px; border-top: 1px solid var(--line); padding-top: 26px; }
+  .sec-head { display: flex; align-items: baseline; gap: 10px; padding-bottom: 11px; border-bottom: 1.5px solid var(--navy); }
+  .sec-no { flex: 0 0 auto; color: var(--gold); font-size: 13px; font-weight: 800; letter-spacing: 0.03em; }
+  .sec-title { margin: 0; font-size: 18px; font-weight: 800; line-height: 1.4; letter-spacing: -0.025em; color: var(--navy); }
+  .sec > p, .sec > p.sec-lead { margin: 12px 0 0; font-size: 14.5px; line-height: 1.72; }
+  .sec > p { color: #3D4A5D; }
+  .sec > p.sec-lead { margin-top: 13px; color: var(--sub); font-size: 14.5px; }
+  .sec p strong, .sec li strong { color: var(--ink); font-weight: 700; }
+  .sub-h {
+    margin: 24px 0 2px;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -0.015em;
+    line-height: 1.45;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .sub-h::before { content: ""; flex: 0 0 3px; width: 3px; height: 14px; border-radius: 2px; background: var(--gold); }
+
+  /* ── 번호 포인트 리스트 ───────────────────── */
+  .points { list-style: none; margin: 6px 0 0; padding: 0; }
+  .point { display: flex; gap: 12px; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid var(--line-soft); }
+  .point:last-child { border-bottom: 0; padding-bottom: 4px; }
+  .pt-no { flex: 0 0 14px; font-size: 14px; font-weight: 800; color: var(--gold); line-height: 1.6; }
+  .pt-body { flex: 1; min-width: 0; }
+  .pt-title { display: block; margin: 0; font-size: 15.5px; font-weight: 800; color: var(--ink); line-height: 1.5; letter-spacing: -0.01em; }
+  .pt-desc { margin: 3px 0 0; font-size: 14px; color: var(--sub); line-height: 1.68; }
+  .pt-desc strong { color: var(--ink); }
+  .owner { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 5px; font-size: 10.5px; font-weight: 700; vertical-align: 1px; letter-spacing: 0.01em; }
+  .owner.own-i { background: #E8EEF8; color: var(--navy); }
+  .owner.own-y { background: #F6EBD6; color: #7A5518; }
+
+  /* ── 원형 번호 스텝 (세로 연결선) ──────────── */
+  .steps { list-style: none; margin: 8px 0 0; padding: 0; }
+  .step { display: flex; gap: 14px; align-items: flex-start; position: relative; padding: 0 0 18px; }
+  .step:last-child { padding-bottom: 2px; }
+  .step:not(:last-child)::after { content: ""; position: absolute; left: 13px; top: 32px; bottom: 2px; width: 1px; background: #DCE3EC; }
+  .step-no {
+    flex: 0 0 27px; width: 27px; height: 27px;
+    border-radius: 999px; border: 1.5px solid var(--navy); background: #FFFFFF;
+    color: var(--navy); font-size: 12px; font-weight: 800;
+    display: inline-flex; align-items: center; justify-content: center;
+    position: relative; z-index: 1;
+  }
+  .step-body { flex: 1; min-width: 0; padding-top: 1px; }
+  .step-title { margin: 0; font-size: 15.5px; font-weight: 800; line-height: 1.5; letter-spacing: -0.01em; color: var(--ink); }
+  .step-desc { margin: 3px 0 0; font-size: 14px; line-height: 1.68; color: var(--sub); }
+  .step-desc strong { color: var(--ink); }
+  .step-desc a { color: var(--navy); font-weight: 700; text-decoration: underline; word-break: break-all; }
+
+  /* ── 핵심 콜아웃 (골드 좌측 바) ────────────── */
+  .callout {
+    margin: 16px 0 0;
+    padding: 14px 16px;
+    background: var(--tint);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 10px 10px 0;
+    font-size: 14.5px;
+    line-height: 1.68;
+    color: #2B3548;
+    font-weight: 600;
+  }
+  .callout strong { color: var(--navy); font-weight: 800; }
+  .callout.warn { background: var(--tint-warn); color: #5B3E14; }
+  .callout.warn strong { color: #4A3008; }
+  .callout.ok { background: var(--tint-ok); color: #1D5233; border-left-color: var(--ok); }
+  .callout.ok strong { color: #164026; }
+  .callout .cl { display: block; font-size: 11px; font-weight: 800; letter-spacing: 0.06em; color: var(--gold); margin-bottom: 3px; }
+
+  /* ── 체크/불릿 리스트 ─────────────────────── */
+  .tick, .ulist { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+  .tick li { position: relative; padding-left: 22px; font-size: 14px; line-height: 1.65; color: #3D4A5D; }
+  .tick li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--gold); font-weight: 800; font-size: 13px; }
+  .tick.neg li::before { content: "×"; color: #B45309; }
+  .ulist li { position: relative; padding-left: 13px; font-size: 14px; line-height: 1.68; color: #3D4A5D; }
+  .ulist li::before { content: ""; position: absolute; left: 1px; top: 0.72em; width: 4px; height: 4px; border-radius: 50%; background: var(--gold); }
+
+  /* 질문 라인 */
+  .qlines { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid var(--line-soft); }
+  .qlines li { padding: 14px 2px; border-bottom: 1px solid var(--line-soft); font-size: 15.5px; font-weight: 800; color: var(--ink); display: flex; gap: 10px; align-items: flex-start; line-height: 1.5; letter-spacing: -0.01em; }
+  .qlines li::before { content: "Q"; flex: 0 0 auto; color: var(--gold); font-size: 13px; font-weight: 800; margin-top: 2px; }
+
+  /* 인용/답변 예시 */
+  .quote { margin: 10px 0 0; padding: 12px 15px; background: var(--ground); border-left: 2px solid #D5C3A2; border-radius: 0 8px 8px 0; font-size: 14px; line-height: 1.7; color: #2B3548; }
+  .quote + .quote { margin-top: 8px; }
+  .quote.bad { background: #FBF3EE; border-left-color: #D89B6A; }
+  .quote.good { background: #F2F8F4; border-left-color: #6DA987; }
+  .q-cap { display: block; margin: 12px 0 0; font-size: 11.5px; font-weight: 800; letter-spacing: 0.04em; color: var(--gold); }
+  .q-cap.bad { color: #B45309; }
+  .q-cap.good { color: var(--ok); }
+
+  /* ── 아코디언 (details) ───────────────────── */
+  .accs { margin: 8px 0 0; border-top: 1px solid var(--line-soft); }
+  .acc { border-bottom: 1px solid var(--line-soft); }
+  .acc summary { display: flex; align-items: flex-start; gap: 10px; padding: 15px 2px; list-style: none; cursor: pointer; min-height: 48px; -webkit-tap-highlight-color: transparent; }
+  .acc summary::-webkit-details-marker { display: none; }
+  .acc summary::marker { content: ""; }
+  .acc-qm { flex: 0 0 auto; font-size: 13px; font-weight: 800; color: var(--gold); line-height: 1.7; padding-top: 2px; }
+  .acc-num { flex: 0 0 24px; width: 24px; height: 24px; margin-top: 1px; border-radius: 999px; border: 1.5px solid var(--navy); color: var(--navy); font-size: 11.5px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+  .acc-title { flex: 1; min-width: 0; font-size: 15px; font-weight: 800; color: var(--ink); line-height: 1.5; letter-spacing: -0.01em; }
+  .acc-ic { flex: 0 0 18px; width: 18px; height: 18px; position: relative; margin-top: 4px; }
+  .acc-ic::before, .acc-ic::after { content: ""; position: absolute; left: 50%; top: 50%; width: 11px; height: 1.5px; background: #8492A6; border-radius: 2px; transition: transform 0.18s ease; }
+  .acc-ic::before { transform: translate(-50%, -50%); }
+  .acc-ic::after { transform: translate(-50%, -50%) rotate(90deg); }
+  .acc[open] .acc-ic::after { transform: translate(-50%, -50%) rotate(0deg); }
+  .acc-body { padding: 0 2px 16px 26px; font-size: 14px; line-height: 1.72; color: #48566A; }
+  .acc-body p { margin: 0 0 8px; }
+  .acc-body p:last-child { margin-bottom: 0; }
+  .acc-body .quote:first-child { margin-top: 0; }
+  .acc-body ul { margin: 6px 0 0; padding-left: 17px; }
+  .acc-body li + li { margin-top: 2px; }
+
+  /* ── 인터랙티브 체크리스트 ─────────────────── */
+  .checklist { margin: 14px 0 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #FFFFFF; }
+  .cl-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 14px; background: var(--ground); border-bottom: 1px solid var(--line); }
+  .cl-count { font-size: 12.5px; font-weight: 700; color: var(--sub); letter-spacing: 0.01em; }
+  .cl-count b { color: var(--navy); font-size: 15px; font-weight: 800; margin: 0 2px; }
+  .cl-reset { border: 0; background: transparent; padding: 4px 2px; min-height: 32px; font: inherit; font-size: 12px; color: var(--muted); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+  .cl-list { display: flex; flex-direction: column; }
+  .cl-item { display: flex; align-items: flex-start; gap: 12px; width: 100%; min-height: 54px; padding: 13px 14px; margin: 0; border: 0; border-bottom: 1px solid var(--line-soft); background: #FFFFFF; font: inherit; text-align: left; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background 0.12s ease; }
+  .cl-item:last-child { border-bottom: 0; }
+  .cl-item:active { background: var(--ground); }
+  .cl-box { flex: 0 0 22px; width: 22px; height: 22px; border-radius: 7px; border: 1.5px solid #C3CEDC; margin-top: 1px; position: relative; transition: background 0.15s ease, border-color 0.15s ease; }
+  .cl-item[aria-pressed="true"] .cl-box { background: var(--navy); border-color: var(--navy); }
+  .cl-item[aria-pressed="true"] .cl-box::after { content: ""; position: absolute; left: 7px; top: 3px; width: 5px; height: 10px; border-right: 2px solid #FFFFFF; border-bottom: 2px solid #FFFFFF; transform: rotate(40deg); }
+  .cl-text { flex: 1; min-width: 0; }
+  .cl-text strong { display: block; font-size: 14.5px; font-weight: 700; line-height: 1.5; color: var(--ink); }
+  .cl-text small { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.55; color: var(--sub); }
+  .cl-tag { display: inline-block; margin-right: 6px; padding: 1px 6px; border-radius: 5px; font-size: 10.5px; font-weight: 800; vertical-align: 2px; letter-spacing: 0.01em; }
+  .cl-tag.i { background: #E8EEF8; color: var(--navy); }
+  .cl-tag.y { background: #F6EBD6; color: #7A5518; }
+  .cl-item[aria-pressed="true"] strong { color: var(--muted); }
+  .cl-item[aria-pressed="true"] small { color: #A7B2C1; }
+
+  /* ── 이미지 갤러리 ─────────────────────────── */
+  .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 10px; margin: 14px 0 0; }
+  .gallery.one { grid-template-columns: 1fr; }
+  .gallery.three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shot { margin: 0; min-width: 0; }
+  .shot-btn { display: block; width: 100%; padding: 6px; background: #FFFFFF; border: 1px solid var(--line); border-radius: 10px; cursor: zoom-in; -webkit-tap-highlight-color: transparent; }
+  .shot-btn:active { border-color: var(--gold-line); }
+  .shot-btn img { display: block; width: 100%; height: auto; border-radius: 4px; }
+  .shot figcaption { margin-top: 6px; font-size: 12px; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+  .shot-cap { margin: 10px 0 0; font-size: 12px; color: var(--muted); }
+
+  /* ── 첨부파일 안내 박스 ────────────────────── */
+  .files { margin: 14px 0 0; padding: 4px 14px 10px; border: 1px solid var(--line); border-radius: 14px; background: #FFFFFF; }
+  .files-cap { margin: 10px 0 0; font-size: 11.5px; font-weight: 800; letter-spacing: 0.04em; color: var(--gold); }
+  .file { display: flex; gap: 11px; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--line-soft); text-decoration: none; color: inherit; }
+  .file:last-of-type { border-bottom: 0; }
+  .file-ic { flex: 0 0 40px; width: 40px; height: 40px; border-radius: 9px; border: 1px solid var(--line); background: var(--ground); color: var(--navy); font-size: 9.5px; font-weight: 800; letter-spacing: 0.02em; display: inline-flex; align-items: center; justify-content: center; }
+  .file-body { flex: 1; min-width: 0; }
+  .file-name { display: block; font-size: 13.5px; font-weight: 700; color: var(--ink); line-height: 1.5; }
+  .file-desc { display: block; margin-top: 2px; font-size: 12.5px; color: var(--sub); line-height: 1.55; }
+  .file-go { flex: 0 0 auto; color: var(--gold); font-size: 12px; font-weight: 800; }
+  a.file:active .file-ic { border-color: var(--gold-line); background: var(--tint); }
+  .files-note { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+
+  /* ── 링크 ─────────────────────────────────── */
+  .linkrows { display: flex; flex-direction: column; gap: 8px; margin: 12px 0 0; }
+  .linkrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: #FFFFFF; color: var(--navy); font-size: 14px; font-weight: 700; text-decoration: none; }
+  .linkrow .lr-go { flex: 0 0 auto; font-size: 12px; font-weight: 700; color: var(--gold); }
+  .linkrow:active { border-color: var(--gold-line); background: var(--tint); }
+
+  /* ── 기관 유형 카드 (직접자금 / 간접자금) ───── */
+  .typecard { margin: 14px 0 0; padding: 17px 16px; border: 1px solid var(--line); border-radius: 14px; background: #FFFFFF; }
+  .typecard.dark { background: var(--navy); border-color: var(--navy); }
+  .tc-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 6px; font-size: 16px; font-weight: 800; color: var(--navy); letter-spacing: -0.02em; }
+  .typecard.dark .tc-head { color: #FFFFFF; }
+  .tc-chip { display: inline-block; border: 1px solid var(--gold-line); border-radius: 5px; padding: 1px 7px; font-size: 10.5px; font-weight: 700; color: var(--gold); letter-spacing: 0.01em; }
+  .typecard.dark .tc-chip { color: var(--gold-bright); }
+  .typecard p { margin: 7px 0 0; font-size: 14px; line-height: 1.68; color: var(--sub); }
+  .typecard.dark p { color: #CBD5E1; }
+  .typecard strong { color: var(--ink); font-weight: 700; }
+  .typecard.dark strong { color: #FFFFFF; }
+  .tc-flow { margin-top: 11px; padding: 9px 12px; border-left: 3px solid var(--gold); border-radius: 0 8px 8px 0; background: var(--tint); font-size: 13.5px; font-weight: 800; color: var(--navy); text-align: center; letter-spacing: -0.01em; }
+  .typecard.dark .tc-flow { background: rgba(255, 255, 255, 0.08); color: #FFFFFF; }
+
+  /* ── 태그 그리드 / 비교 카드 ───────────────── */
+  .tags { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 12px 0 0; }
+  .tag { padding: 11px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--ground); font-size: 13.5px; font-weight: 700; color: var(--navy); text-align: center; line-height: 1.4; }
+  .tag small { display: block; margin-top: 2px; font-size: 11.5px; font-weight: 500; color: var(--sub); }
+  .compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 14px 0 0; }
+  .cmp { padding: 16px 10px; border-radius: 14px; border: 1px solid var(--line); background: var(--ground); text-align: center; }
+  .cmp.dark { background: var(--navy); border-color: var(--navy); }
+  .cmp-label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); line-height: 1.45; }
+  .cmp.dark .cmp-label { color: rgba(255, 255, 255, 0.72); }
+  .cmp-val { display: block; margin-top: 6px; font-size: 18px; font-weight: 800; letter-spacing: -0.03em; color: var(--navy); line-height: 1.35; }
+  .cmp.dark .cmp-val { color: #FFFFFF; }
+  .fnotes { margin: 12px 0 0; font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+  /* ── 이전/다음 안내자료 ──────────────────── */
+  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 30px 16px 0; }
+  .pg { display: flex; flex-direction: column; gap: 3px; min-height: 66px; padding: 12px 13px; border: 1px solid var(--line); border-radius: 13px; background: #FFFFFF; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+  .pg:active { border-color: var(--gold-line); background: var(--tint); }
+  .pg-k { font-size: 11px; font-weight: 800; color: var(--gold); letter-spacing: 0.02em; }
+  .pg-t { font-size: 13px; font-weight: 700; color: var(--navy); line-height: 1.45; letter-spacing: -0.01em; }
+  .pg.next { text-align: right; align-items: flex-end; }
+  .pg.all { grid-column: span 2; align-items: center; text-align: center; }
+
+  /* ── 푸터 ─────────────────────────────────── */
+  .foot { margin-top: 38px; padding: 30px 16px calc(34px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--ground); text-align: center; }
+  .foot-logo { display: inline-block; height: 30px; width: 30px; object-fit: contain; opacity: 0.92; }
+  .foot-main { margin: 10px 0 0; font-size: 13.5px; font-weight: 700; color: var(--navy); line-height: 1.6; }
+  .foot-sub { margin: 6px 0 0; font-size: 12px; color: var(--muted); line-height: 1.6; }
+  .foot-fine { margin: 3px 0 0; font-size: 11.5px; color: #A5B0C0; line-height: 1.6; }
+
+  /* ── 풀스크린 라이트박스 ──────────────────── */
+  .lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(4, 10, 22, 0.95); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: calc(56px + env(safe-area-inset-top)) 14px calc(30px + env(safe-area-inset-bottom)); }
+  .lightbox[hidden] { display: none; }
+  .lb-close { position: absolute; top: calc(10px + env(safe-area-inset-top)); right: 12px; width: 44px; height: 44px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.08); color: #FFFFFF; font-size: 22px; line-height: 1; cursor: zoom-out; display: flex; align-items: center; justify-content: center; }
+  .lb-stage { flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
+  .lb-stage img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px; background: #FFFFFF; }
+  .lb-cap { margin-top: 12px; max-width: 560px; text-align: center; font-size: 13px; line-height: 1.55; color: #CBD5E1; }
+
+  @media (min-width: 560px) {
+    .hero h1 { font-size: 26px; }
+    .sec-title { font-size: 19px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="topbar">
+    <a class="tb-back" href="../" aria-label="전체 안내자료">← 전체</a>
+    <div class="brand">
+      <img class="brand-logo" src="ieum_logo.png" alt="이음 로고">
+      <span class="brand-name">이음</span>
+    </div>
+    <span class="tb-step">계약업체 <b>01</b> / 06</span>
+  </header>
+
+  <section class="hero">
+    <div class="hero-top">
+      <span class="hero-badge">계약 직후 필독</span>
+    </div>
+    <h1>대표님, 계약해 주셔서<br>진심으로 감사드립니다</h1>
+    <p>자금 진행이 원활하게 이어질 수 있도록 아래 내용을 순서대로 한 번만 확인 부탁드립니다.</p>
+  </section>
+
+<section class="keycard" aria-label="이 페이지 핵심 3줄">
+  <div class="kc-head"><span class="kc-tag">이 페이지 핵심 3줄</span><span class="kc-note">5초 만에 파악</span></div>
+  <ul class="kc-list"><li>계약금 입금 시 계약 성립, 곧바로 서류 요청이 시작됩니다</li><li>모든 업무는 소통방에서 진행됩니다</li><li>대표님이 직접 하실 일은 인터뷰 전화 1번과 서류 사진 전달이 전부입니다</li></ul>
+  <div class="roles">
+    <div class="role role-i"><div class="role-h">이음이 하는 일</div><ul><li>전담 담당자 배정 · 처음부터 끝까지 1:1 관리</li><li>현황 진단 · 자금 루트 설계</li><li>사업계획서·심사용 자료 준비, 기관 접수·심사 일정 관리</li><li>경영자문 보고서 6종 제공</li></ul></div>
+    <div class="role role-y"><div class="role-h">대표님 1분 확인</div><ul><li>계약금 입금 후 담당자에게 연락 한 통</li><li>대표님 인터뷰 전화 1번</li><li>필요 서류 4종 사진으로 소통방에 업로드</li></ul></div>
+  </div>
+</section>
+
+<nav class="chips" aria-label="섹션 바로가기">
+  <a href="#sec-01"><span class="cn">01</span>지금 해주실 일</a>
+  <a href="#sec-02"><span class="cn">02</span>업무 진행 절차</a>
+  <a href="#sec-03"><span class="cn">03</span>경영자문 보고서</a>
+  <a href="#sec-04"><span class="cn">04</span>진행 전 확인</a>
+  <a href="#sec-05"><span class="cn">05</span>이음 소개</a>
+  <a href="#sec-06"><span class="cn">06</span>자주 묻는 질문</a>
+  <a href="#sec-07"><span class="cn">07</span>체크리스트</a>
+</nav>
+  <main>
+    <section class="sec" id="sec-01">
+      <div class="sec-head"><span class="sec-no">01</span><h2 class="sec-title">지금 해주실 일</h2></div>
+('<p class="sec-lead">계약 직후 바로 진행되는 내용입니다. 대표님이 직접 하실 일은 아래 중 <strong>두 가지뿐</strong>이고, 나머지는 이음이 챙깁니다.</p><ol class="points">\n  <li class="point"><span class="pt-no">1</span><div class="pt-body"><span class="pt-title"><span class="owner own-y">대표님 1분</span>계약금 입금 시 계약 성립</span><p class="pt-desc">입금 후 꼭 연락 한 통 부탁드립니다. 계약서 작성일 19시 이전 미입금 시 자동 취소됩니다.</p></div></li>\n  <li class="point"><span class="pt-no">2</span><div class="pt-body"><span class="pt-title"><span class="owner own-i">이음 진행</span>업무 소통방 개설</span><p class="pt-desc">모든 업무는 소통방에서 진행되며, 협조문·공문으로 필요한 사항을 요청드립니다.</p></div></li>\n  <li class="point"><span class="pt-no">3</span><div class="pt-body"><span class="pt-title"><span class="owner own-y">대표님 1분</span>대표님 인터뷰 전화 1번</span><p class="pt-desc">사업 내용, 자금이 필요한 이유, 1년 뒤 계획 등을 여쭙습니다. 사업계획서와 경영자문 보고서에 그대로 반영됩니다.</p></div></li>\n  <li class="point"><span class="pt-no">4</span><div class="pt-body"><span class="pt-title"><span class="owner own-y">대표님 1분</span>필요 서류 소통방에 업로드</span><p class="pt-desc">모든 기관에 공통으로 쓰이는 자료입니다. 4종 사진만 보내주시면 확인·정리는 이음이 합니다.</p></div></li>\n  <li class="point"><span class="pt-no">5</span><div class="pt-body"><span class="pt-title"><span class="owner own-i">이음 진행</span>6개월마다 금융거래확인서 요청</span><p class="pt-desc">기대출을 확인해 다음 자금에 대비하기 위해 상·하반기 한 번씩 요청드립니다.</p></div></li>\n</ol><div class="callout"><strong>대표님께서 꼭 해 주실 것은 인터뷰 전화 1번과 서류 사진 전달뿐입니다.</strong> 나머지 발급·정리·접수는 이음이 대신 진행합니다.</div>',)
+    </section>
+
+    <section class="sec" id="sec-02">
+      <div class="sec-head"><span class="sec-no">02</span><h2 class="sec-title">업무 진행 절차</h2></div>
+<p class="sec-lead">상담에서 나눈 대표님 상황을 기준으로 아래 순서대로 진행됩니다.</p><ol class="steps">
+  <li class="step"><span class="step-no">1</span><div class="step-body"><h3 class="step-title">전담 담당자 배정</h3><p class="step-desc">대표님 자금 건을 처음부터 끝까지 한 사람이 책임지고 관리합니다.</p></div></li>
+  <li class="step"><span class="step-no">2</span><div class="step-body"><h3 class="step-title">대표님 현황 진단 · 자금 루트 설계</h3><p class="step-desc">매출·신용·기대출 상황을 진단하고 어떤 순서로 들어갈지 정합니다.</p></div></li>
+  <li class="step"><span class="step-no">3</span><div class="step-body"><h3 class="step-title">사업계획서 및 심사용 자료 준비</h3><p class="step-desc">인터뷰 내용을 바탕으로 심사에 맞는 자료를 <strong>이음이</strong> 준비합니다.</p></div></li>
+  <li class="step"><span class="step-no">4</span><div class="step-body"><h3 class="step-title">기관 접수 및 진행 관리</h3><p class="step-desc">접수 후 심사 일정과 추가 요청까지 함께 챙깁니다.</p></div></li>
+  <li class="step"><span class="step-no">5</span><div class="step-body"><h3 class="step-title">결과 정리 및 다음 자금 안내</h3><p class="step-desc">결과와 실행 일정, 다음 자금 시점까지 정리해 드립니다.</p></div></li>
+</ol>
+    </section>
+
+    <section class="sec" id="sec-03">
+      <div class="sec-head"><span class="sec-no">03</span><h2 class="sec-title">이음이 드리는 경영자문 보고서</h2></div>
+<p class="sec-lead">신청만 돕는 것이 아니라, 대표님 회사를 진단하고 계획까지 문서로 정리해 드립니다.</p><ol class="points">
+  <li class="point"><span class="pt-no">1</span><div class="pt-body"><span class="pt-title"><span class="owner own-i">이음 진행</span>적합성분석보고서</span><p class="pt-desc">대표님 조건에 맞는 자금을 공고 조건 기준으로 판별해 정리합니다.</p></div></li>
+  <li class="point"><span class="pt-no">2</span><div class="pt-body"><span class="pt-title"><span class="owner own-i">이음 진행</span>기업경영진단보고서</span><p class="pt-desc">인터뷰와 서류를 바탕으로 사업 모델·SWOT·신용·재무를 진단합니다.</p></div></li>
+  <li class="point"><span class="pt-no">3</span><div class="pt-body"><span class="pt-title"><span class="owner own-i">이음 진행</span>연간 정책자금 조달계획서</span><p class="pt-desc">1년 동안 어떤 순서로 자금을 준비할지 월별로 정리합니다.</p></div></li>
+  <li class="point"><span class="pt-no">4</span><div class="pt-body"><span class="pt-title"><span class="owner own-i">이음 진행</span>신용·재무 개선 리포트</span><p class="pt-desc">다음 자금을 위해 신용과 재무에서 챙길 부분을 정리합니다.</p></div></li>
+  <li class="point"><span class="pt-no">5</span><div class="pt-body"><span class="pt-title"><span class="owner own-i">이음 진행</span>정부지원사업·인증 추천 보고서</span><p class="pt-desc">대표님 사업에 맞는 지원사업과 인증을 골라 추천합니다.</p></div></li>
+  <li class="point"><span class="pt-no">6</span><div class="pt-body"><span class="pt-title"><span class="owner own-i">이음 진행</span>자금조달 결과보고서</span><p class="pt-desc">진행 결과와 다음 자금 시점까지 한 번에 정리합니다.</p></div></li>
+</ol><p class="fnotes">※ 보고서는 작성일 현재 자료 기준이며, 진행 상황과 기관 일정에 따라 시기와 내용이 달라질 수 있습니다.</p>
+    </section>
+
+    <section class="sec" id="sec-04">
+      <div class="sec-head"><span class="sec-no">04</span><h2 class="sec-title">진행 전 꼭 확인해 주세요</h2></div>
+<div class="callout"><span class="cl">기관은 들어가는 타이밍이 굉장히 중요합니다</span><strong>자금은 단순 신청이 아니라 순서와 타이밍이 결과를 가릅니다.</strong></div><p>간혹 개별적으로 먼저 진행하셨다가 불이익을 받거나, 원하는 금액을 받지 못하는 경우가 있습니다. 진행 중에는 담당자가 안내드리는 방향대로 움직여 주세요.</p><ol class="steps">
+  <li class="step"><span class="step-no">1</span><div class="step-body"><h3 class="step-title">서류 요청</h3><p class="step-desc">첫 5일 — 요청이 가장 많은 시기입니다. 필요한 서류는 소통방으로 정리해 보내드립니다.</p></div></li>
+  <li class="step"><span class="step-no">2</span><div class="step-body"><h3 class="step-title">정보 확인</h3><p class="step-desc">상담 내용을 정리해 대표님 상황에 맞는 자금 설계의 기초로 씁니다.</p></div></li>
+  <li class="step"><span class="step-no">3</span><div class="step-body"><h3 class="step-title">진행 안내</h3><p class="step-desc">어느 기관에, 어떤 순서로 진행되는지 담당자가 수시로 안내드립니다.</p></div></li>
+</ol>
+    </section>
+
+    <section class="sec" id="sec-05">
+      <div class="sec-head"><span class="sec-no">05</span><h2 class="sec-title">이음을 소개합니다</h2></div>
+<p class="sec-lead"><strong>한성원 대표</strong> — 평범한 사람, 평범하지 않은 실력. 전직 프로농구 선수 출신으로 15년 동안 한 목표만 보고 달려 꿈을 이뤘습니다. 이제는 대표님 차례입니다.</p><p>대표님들에게 이음은 ‘지렛대’입니다. 지렛대에 올려놓으면 더 멀리, 더 높이 갈 수 있듯이 대표님 사업이 더 멀리 갈 수 있도록 든든한 버팀목이 되겠습니다.</p><h3 class="sub-h">함께 지원해 드리는 부분</h3><div class="tags"><div class="tag">확인서 · 인증<small>여성기업·장애인기업·중소기업·청년·창업 확인서, 벤처·ISO 인증</small></div><div class="tag">지원사업 매칭<small>대표님 사업에 맞는 정부지원사업 선별·안내</small></div><div class="tag">블로그 마케팅<small>대표님 가게·회사를 소개하는 블로그 글 작성 지원</small></div></div><p class="fnotes">※ 업종과 진행 상황에 따라 지원 가능 여부가 달라질 수 있으며, 담당자가 개별로 안내드립니다.</p>
+    </section>
+
+    <section class="sec" id="sec-06">
+      <div class="sec-head"><span class="sec-no">06</span><h2 class="sec-title">자주 묻는 질문</h2></div>
+<div class="accs">
+<details class="acc">
+  <summary><span class="acc-qm">Q.</span><span class="acc-title">상담한 내용이 실제 진행에 반영되나요?</span><span class="acc-ic" aria-hidden="true"></span></summary>
+  <div class="acc-body">
+<p>네, 모두 반영됩니다. 사업 상황, 매출 구조, 현재 자금 상황을 기록해 대표님 상황에 맞는 자금 설계와 보고서의 기초 자료로 씁니다.</p>
+  </div>
+</details>
+<details class="acc">
+  <summary><span class="acc-qm">Q.</span><span class="acc-title">무조건 100% 가능한가요?</span><span class="acc-ic" aria-hidden="true"></span></summary>
+  <div class="acc-body">
+<p>100%라는 말은 누구도 할 수 없습니다. 정책자금은 기관 심사, 사업 상황, 매출·신용 상태를 종합해 결정됩니다.</p><p>이음의 역할은 진단·설계·준비·대응으로 혼자 하실 때보다 성공 확률을 높여드리는 것입니다.</p>
+  </div>
+</details>
+<details class="acc">
+  <summary><span class="acc-qm">Q.</span><span class="acc-title">앞으로도 계속 직접 만나야 하나요?</span><span class="acc-ic" aria-hidden="true"></span></summary>
+  <div class="acc-body">
+<p>아닙니다. 첫 상담 이후에는 전화·카카오톡으로 충분히 진행됩니다. 필요할 때만 추가 미팅을 잡습니다.</p>
+  </div>
+</details>
+<details class="acc">
+  <summary><span class="acc-qm">Q.</span><span class="acc-title">궁금한 점은 누구에게 연락하나요?</span><span class="acc-ic" aria-hidden="true"></span></summary>
+  <div class="acc-body">
+<p>전담 담당자에게 하시면 됩니다. 진행 상황, 궁금한 점, 추가 요청까지 한 사람과 일관되게 소통하실 수 있습니다.</p>
+  </div>
+</details>
+<details class="acc">
+  <summary><span class="acc-qm">Q.</span><span class="acc-title">결과는 언제쯤 알 수 있나요?</span><span class="acc-ic" aria-hidden="true"></span></summary>
+  <div class="acc-body">
+<p>자금과 기관 일정에 따라 다릅니다. 서류 준비 → 사업계획서 → 접수 → 심사 순서로 진행되며, 진행 상황은 담당자가 수시로 안내드립니다.</p>
+  </div>
+</details>
+<details class="acc">
+  <summary><span class="acc-qm">Q.</span><span class="acc-title">제가 따로 준비할 게 있나요?</span><span class="acc-ic" aria-hidden="true"></span></summary>
+  <div class="acc-body">
+<p>크게 어려운 건 없습니다. 인터뷰 전화, 추가 서류 요청, 간단한 확인 정도입니다. 이 부분만 빠르게 답해 주시면 진행이 훨씬 빨라집니다.</p>
+  </div>
+</details>
+</div>
+    </section>
+
+    <section class="sec" id="sec-07">
+      <div class="sec-head"><span class="sec-no">07</span><h2 class="sec-title">1분 확인 체크리스트</h2></div>
+<p class="sec-lead">체크박스를 누르면 완료 표시가 저장됩니다. <strong>이음 진행</strong>은 이음이 챙기고, <strong>대표님 확인</strong>만 표시해 두시면 됩니다.</p><div class="checklist" data-id="main">
+  <div class="cl-head"><span class="cl-count">완료 <b>0</b> / 7</span><button type="button" class="cl-reset">초기화</button></div>
+  <div class="cl-list">
+    <button type="button" class="cl-item" data-k="1" aria-pressed="false"><span class="cl-box" aria-hidden="true"></span><span class="cl-text"><strong><span class="cl-tag y">대표님 확인</span>계약금 입금 · 계약 성립 확인</strong><small>입금 후 담당자에게 연락 한 통</small></span></button>
+    <button type="button" class="cl-item" data-k="2" aria-pressed="false"><span class="cl-box" aria-hidden="true"></span><span class="cl-text"><strong><span class="cl-tag i">이음 진행</span>업무 소통방 개설</strong><small>이음이 개설 · 모든 요청은 소통방에서</small></span></button>
+    <button type="button" class="cl-item" data-k="3" aria-pressed="false"><span class="cl-box" aria-hidden="true"></span><span class="cl-text"><strong><span class="cl-tag y">대표님 확인</span>대표님 인터뷰 전화 1번</strong><small>사업 내용 · 자금 이유 · 1년 뒤 계획</small></span></button>
+    <button type="button" class="cl-item" data-k="4" aria-pressed="false"><span class="cl-box" aria-hidden="true"></span><span class="cl-text"><strong><span class="cl-tag y">대표님 확인</span>첫 서류 4종 사진 전달</strong><small>신분증 · 사업자등록증 · 사업장·거주지 임대차계약서</small></span></button>
+    <button type="button" class="cl-item" data-k="5" aria-pressed="false"><span class="cl-box" aria-hidden="true"></span><span class="cl-text"><strong><span class="cl-tag i">이음 진행</span>전담 담당자 배정 · 첫 5일 진행 안내</strong><small>서류 요청 · 정보 확인 · 진행 안내</small></span></button>
+    <button type="button" class="cl-item" data-k="6" aria-pressed="false"><span class="cl-box" aria-hidden="true"></span><span class="cl-text"><strong><span class="cl-tag i">이음 진행</span>경영자문 보고서 6종 · 결과보고서</strong><small>적합성분석부터 자금조달 결과까지</small></span></button>
+    <button type="button" class="cl-item" data-k="7" aria-pressed="false"><span class="cl-box" aria-hidden="true"></span><span class="cl-text"><strong><span class="cl-tag i">이음 진행</span>6개월마다 금융거래확인서 요청</strong><small>기대출 확인 → 다음 자금 대비</small></span></button>
+  </div>
+</div><p class="fnotes">※ 이 페이지에서 체크한 내용은 이 기기에만 저장됩니다.</p>
+    </section>
+<nav class="pager" aria-label="이전·다음 안내자료">
+  <a class="pg pg-prev" href="../"><span class="pg-k">← 처음으로</span><span class="pg-t">전체 안내자료</span></a>
+  <a class="pg pg-next" href="../cert-yes/"><span class="pg-k">다음 안내 →</span><span class="pg-t">서류 안내 (인증서 전달 대표님)</span></a>
+</nav>
+  </main>
+
+  <footer class="foot">
+    <img class="foot-logo" src="ieum_logo.png" alt="">
+    <p class="foot-main">문의사항은 담당 컨설턴트에게 편하게 말씀해 주세요.</p>
+    <p class="foot-sub">이음 (이음에이치) · 우리 사업 홍보·정책자금 파트너</p>
+    <p class="foot-fine">본 안내서는 계약 대표님 이해를 돕기 위한 자료입니다.</p>
+  </footer>
+</div>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="이미지 확대">
+  <button type="button" class="lb-close" id="lb-close" aria-label="닫기">×</button>
+  <div class="lb-stage" id="lb-stage"><img id="lb-img" src="" alt=""></div>
+  <div class="lb-cap" id="lb-cap"></div>
+</div>
+
+<script>
+(function () {
+  var PAGE = 'start';
+  var mem = {};
+
+  function storeGet(k) {
+    try {
+      var v = window.localStorage.getItem(k);
+      return v === null ? null : JSON.parse(v);
+    } catch (e) {
+      return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null;
+    }
+  }
+  function storeSet(k, v) {
+    mem[k] = v;
+    try { window.localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
+  }
+
+  document.querySelectorAll('.checklist').forEach(function (cl) {
+    var id = cl.getAttribute('data-id') || 'check';
+    var key = 'ieum-guide-v3:' + PAGE + ':' + id;
+    var items = Array.prototype.slice.call(cl.querySelectorAll('.cl-item'));
+    var countEl = cl.querySelector('.cl-count b');
+    var resetBtn = cl.querySelector('.cl-reset');
+    function save() {
+      storeSet(key, items.map(function (b) { return b.getAttribute('aria-pressed') === 'true'; }));
+    }
+    function update() {
+      var n = items.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; }).length;
+      if (countEl) countEl.textContent = n;
+    }
+    var saved = storeGet(key);
+    if (saved && saved.length === items.length) {
+      items.forEach(function (b, i) { b.setAttribute('aria-pressed', saved[i] ? 'true' : 'false'); });
+    }
+    update();
+    items.forEach(function (b) {
+      b.addEventListener('click', function () {
+        b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+        update();
+        save();
+      });
+    });
+    if (resetBtn) resetBtn.addEventListener('click', function () {
+      items.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+      update();
+      save();
+    });
+  });
+
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCap = document.getElementById('lb-cap');
+  var lbClose = document.getElementById('lb-close');
+  var lbStage = document.getElementById('lb-stage');
+  function closeLb() {
+    if (!lb) return;
+    lb.hidden = true;
+    lbImg.src = '';
+    lbImg.alt = '';
+    document.body.classList.remove('lb-open');
+  }
+  if (lb) {
+    document.querySelectorAll('.shot-btn').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var im = b.querySelector('img');
+        lbImg.src = b.getAttribute('data-full') || (im ? im.getAttribute('src') : '');
+        lbImg.alt = (im && im.alt) || '';
+        lbCap.textContent = b.getAttribute('data-cap') || '';
+        lb.hidden = false;
+        document.body.classList.add('lb-open');
+      });
+    });
+    lbClose.addEventListener('click', function (e) { e.stopPropagation(); closeLb(); });
+    lbStage.addEventListener('click', function (e) {
+      if (e.target === lbStage || e.target === lbImg) closeLb();
+    });
+    lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
+  }
+})();
+</script>
+</body>
+</html>

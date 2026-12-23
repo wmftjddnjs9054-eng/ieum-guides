@@ -1,24 +1,24 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide>
+<html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light only">
 <title>이음 · 정책자금 안내자료실</title>
-<meta name="description" content="이음 정책자금 안내자료실. 계약업체 8 · 간접자금 2 · 직접자금 5, 총 15종을 한곳에서.">
+<meta name="description" content="이음 정책자금 안내자료실. 계약업체 6 · 직접자금 3 · 간접자금 5, 총 14종을 한곳에서.">
 <link rel="canonical" href="https://wmftjddnjs9054-eng.github.io/ieum-guides/">
-<meta property="og:type" content="website">
+<meta property="og:type" content="article">
 <meta property="og:site_name" content="이음">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="이음 · 정책자금 안내자료실">
-<meta property="og:description" content="이음 정책자금 안내자료실. 계약업체 8 · 간접자금 2 · 직접자금 5, 총 15종을 한곳에서.">
+<meta property="og:description" content="이음 정책자금 안내자료실. 계약업체 6 · 직접자금 3 · 간접자금 5, 총 14종을 한곳에서.">
 <meta property="og:image" content="https://wmftjddnjs9054-eng.github.io/ieum-guides/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://wmftjddnjs9054-eng.github.io/ieum-guides/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="이음 · 정책자금 안내자료실">
-<meta name="twitter:description" content="이음 정책자금 안내자료실. 계약업체 8 · 간접자금 2 · 직접자금 5, 총 15종을 한곳에서.">
+<meta name="twitter:description" content="이음 정책자금 안내자료실. 계약업체 6 · 직접자금 3 · 간접자금 5, 총 14종을 한곳에서.">
 <meta name="twitter:image" content="https://wmftjddnjs9054-eng.github.io/ieum-guides/og.png">
 <style>
   :root {
@@ -34,6 +34,8 @@
     --line-soft: #EEF2F6;
     --tint: #FAF7F1;
     --tint-warn: #FDF5E8;
+    --tint-ok: #F1F8F2;
+    --ok: #1F7A45;
     --ground: #F6F8FB;
     --warn: #7A4C10;
   }
@@ -59,7 +61,7 @@
     padding-bottom: calc(8px + env(safe-area-inset-bottom));
   }
 
-  /* ── 상단 헤더 바 ─────────────────────────── */
+  /* ── 상단 슬림 고정바 ───────────────────────── */
   .topbar {
     position: sticky;
     top: 0;
@@ -67,22 +69,48 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    padding: 11px 18px;
-    background: rgba(255, 255, 255, 0.95);
+    gap: 8px;
+    min-height: 50px;
+    padding: 6px 14px;
+    background: rgba(255, 255, 255, 0.96);
     border-bottom: 1px solid var(--line);
     -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
   }
-  .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
-  .brand-logo { display: block; height: 34px; width: 34px; object-fit: contain; }
-  .brand-name { font-size: 16.5px; font-weight: 800; letter-spacing: -0.03em; color: var(--navy); }
-  .topbar-cat { font-size: 11.5px; font-weight: 600; color: var(--muted); letter-spacing: 0.01em; white-space: nowrap; }
+  .tb-back {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 11px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #FFFFFF;
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .tb-back:active { background: var(--tint); border-color: var(--gold-line); }
+  .brand { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .brand-logo { display: block; height: 26px; width: 26px; object-fit: contain; }
+  .brand-name { font-size: 15px; font-weight: 800; letter-spacing: -0.03em; color: var(--navy); }
+  .tb-step {
+    flex: 0 0 auto;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--sub);
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+  .tb-step b { color: var(--gold); font-weight: 800; }
 
   /* ── 다크 네이비 히어로 카드 ──────────────── */
   .hero {
-    margin: 16px 18px 0;
-    padding: 26px 22px;
+    margin: 14px 16px 0;
+    padding: 24px 20px;
     border-radius: 16px;
     background-color: var(--navy);
     background-image:
@@ -116,12 +144,41 @@
   .hero p { margin: 10px 0 0; font-size: 13.5px; line-height: 1.68; color: #CBD5E1; word-break: keep-all; }
   .hero p strong { color: #FFFFFF; font-weight: 700; }
 
+  /* ── 핵심 3줄 + 역할 구분 카드 ─────────────── */
+  .keycard {
+    margin: 12px 16px 0;
+    border: 1px solid #E3D6BC;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #FCF9F3 0%, #FFFFFF 100%);
+    overflow: hidden;
+  }
+  .kc-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 15px 8px; }
+  .kc-tag { font-size: 11.5px; font-weight: 800; letter-spacing: 0.05em; color: var(--gold); }
+  .kc-note { font-size: 11px; color: var(--muted); letter-spacing: 0.01em; }
+  .kc-list { list-style: none; margin: 0; padding: 0 15px 4px; }
+  .kc-list li { position: relative; padding: 7px 0 7px 20px; font-size: 14.5px; font-weight: 700; line-height: 1.55; color: var(--navy); letter-spacing: -0.015em; border-top: 1px dashed #EADFC8; }
+  .kc-list li:first-child { border-top: 0; }
+  .kc-list li::before { content: ""; position: absolute; left: 3px; top: 14px; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+  .roles { display: grid; grid-template-columns: 1fr; gap: 8px; padding: 10px 12px 12px; border-top: 1px solid #EEE3CE; background: rgba(184, 147, 82, 0.05); }
+  @media (min-width: 480px) { .roles { grid-template-columns: 1fr 1fr; } }
+  .role { border-radius: 11px; padding: 10px 12px; background: #FFFFFF; border: 1px solid var(--line); }
+  .role-h { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; letter-spacing: -0.01em; }
+  .role-i .role-h { color: var(--navy); }
+  .role-y .role-h { color: #7A5518; }
+  .role-h::before { content: ""; width: 8px; height: 8px; border-radius: 3px; flex: 0 0 8px; }
+  .role-i .role-h::before { background: var(--navy); }
+  .role-y .role-h::before { background: var(--gold); }
+  .role ul { list-style: none; margin: 7px 0 0; padding: 0; }
+  .role li { position: relative; padding: 2px 0 2px 11px; font-size: 12.5px; line-height: 1.55; color: var(--sub); }
+  .role li::before { content: "·"; position: absolute; left: 1px; top: 1px; color: var(--gold); font-weight: 800; }
+  .role-i li { color: #3D4A5D; }
+
   /* ── 앵커 칩 바 ───────────────────────────── */
   .chips {
     display: flex;
     gap: 8px;
     overflow-x: auto;
-    padding: 14px 18px 2px;
+    padding: 14px 16px 2px;
     margin: 0;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
@@ -131,7 +188,7 @@
     flex: 0 0 auto;
     display: inline-flex;
     align-items: center;
-    min-height: 36px;
+    min-height: 38px;
     padding: 0 13px;
     border: 1px solid var(--line);
     border-radius: 999px;
@@ -147,7 +204,7 @@
   .chips a:active { background: var(--tint); border-color: var(--gold-line); }
 
   /* ── 번호형 에디토리얼 섹션 ───────────────── */
-  .sec { padding: 26px 18px 0; scroll-margin-top: 68px; }
+  .sec { padding: 26px 16px 0; scroll-margin-top: 58px; }
   .sec + .sec { margin-top: 30px; border-top: 1px solid var(--line); padding-top: 26px; }
   .sec-head { display: flex; align-items: baseline; gap: 10px; padding-bottom: 11px; border-bottom: 1.5px solid var(--navy); }
   .sec-no { flex: 0 0 auto; color: var(--gold); font-size: 13px; font-weight: 800; letter-spacing: 0.03em; }
@@ -178,6 +235,9 @@
   .pt-title { display: block; margin: 0; font-size: 15.5px; font-weight: 800; color: var(--ink); line-height: 1.5; letter-spacing: -0.01em; }
   .pt-desc { margin: 3px 0 0; font-size: 14px; color: var(--sub); line-height: 1.68; }
   .pt-desc strong { color: var(--ink); }
+  .owner { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 5px; font-size: 10.5px; font-weight: 700; vertical-align: 1px; letter-spacing: 0.01em; }
+  .owner.own-i { background: #E8EEF8; color: var(--navy); }
+  .owner.own-y { background: #F6EBD6; color: #7A5518; }
 
   /* ── 원형 번호 스텝 (세로 연결선) ──────────── */
   .steps { list-style: none; margin: 8px 0 0; padding: 0; }
@@ -212,6 +272,8 @@
   .callout strong { color: var(--navy); font-weight: 800; }
   .callout.warn { background: var(--tint-warn); color: #5B3E14; }
   .callout.warn strong { color: #4A3008; }
+  .callout.ok { background: var(--tint-ok); color: #1D5233; border-left-color: var(--ok); }
+  .callout.ok strong { color: #164026; }
   .callout .cl { display: block; font-size: 11px; font-weight: 800; letter-spacing: 0.06em; color: var(--gold); margin-bottom: 3px; }
 
   /* ── 체크/불릿 리스트 ─────────────────────── */
@@ -230,6 +292,11 @@
   /* 인용/답변 예시 */
   .quote { margin: 10px 0 0; padding: 12px 15px; background: var(--ground); border-left: 2px solid #D5C3A2; border-radius: 0 8px 8px 0; font-size: 14px; line-height: 1.7; color: #2B3548; }
   .quote + .quote { margin-top: 8px; }
+  .quote.bad { background: #FBF3EE; border-left-color: #D89B6A; }
+  .quote.good { background: #F2F8F4; border-left-color: #6DA987; }
+  .q-cap { display: block; margin: 12px 0 0; font-size: 11.5px; font-weight: 800; letter-spacing: 0.04em; color: var(--gold); }
+  .q-cap.bad { color: #B45309; }
+  .q-cap.good { color: var(--ok); }
 
   /* ── 아코디언 (details) ───────────────────── */
   .accs { margin: 8px 0 0; border-top: 1px solid var(--line-soft); }
@@ -251,7 +318,6 @@
   .acc-body .quote:first-child { margin-top: 0; }
   .acc-body ul { margin: 6px 0 0; padding-left: 17px; }
   .acc-body li + li { margin-top: 2px; }
-  .acc-body ul + p, .acc-body .sec-gap { margin-top: 9px; }
 
   /* ── 인터랙티브 체크리스트 ─────────────────── */
   .checklist { margin: 14px 0 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #FFFFFF; }
@@ -269,38 +335,41 @@
   .cl-text { flex: 1; min-width: 0; }
   .cl-text strong { display: block; font-size: 14.5px; font-weight: 700; line-height: 1.5; color: var(--ink); }
   .cl-text small { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.55; color: var(--sub); }
+  .cl-tag { display: inline-block; margin-right: 6px; padding: 1px 6px; border-radius: 5px; font-size: 10.5px; font-weight: 800; vertical-align: 2px; letter-spacing: 0.01em; }
+  .cl-tag.i { background: #E8EEF8; color: var(--navy); }
+  .cl-tag.y { background: #F6EBD6; color: #7A5518; }
   .cl-item[aria-pressed="true"] strong { color: var(--muted); }
   .cl-item[aria-pressed="true"] small { color: #A7B2C1; }
 
   /* ── 이미지 갤러리 ─────────────────────────── */
   .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 10px; margin: 14px 0 0; }
   .gallery.one { grid-template-columns: 1fr; }
+  .gallery.three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .shot { margin: 0; min-width: 0; }
   .shot-btn { display: block; width: 100%; padding: 6px; background: #FFFFFF; border: 1px solid var(--line); border-radius: 10px; cursor: zoom-in; -webkit-tap-highlight-color: transparent; }
   .shot-btn:active { border-color: var(--gold-line); }
   .shot-btn img { display: block; width: 100%; height: auto; border-radius: 4px; }
   .shot figcaption { margin-top: 6px; font-size: 12px; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+  .shot-cap { margin: 10px 0 0; font-size: 12px; color: var(--muted); }
 
   /* ── 첨부파일 안내 박스 ────────────────────── */
   .files { margin: 14px 0 0; padding: 4px 14px 10px; border: 1px solid var(--line); border-radius: 14px; background: #FFFFFF; }
   .files-cap { margin: 10px 0 0; font-size: 11.5px; font-weight: 800; letter-spacing: 0.04em; color: var(--gold); }
-  .file { display: flex; gap: 11px; align-items: flex-start; padding: 11px 0; border-bottom: 1px solid var(--line-soft); }
+  .file { display: flex; gap: 11px; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--line-soft); text-decoration: none; color: inherit; }
   .file:last-of-type { border-bottom: 0; }
-  .file-ic { flex: 0 0 34px; width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--line); background: var(--ground); color: var(--navy); font-size: 9px; font-weight: 800; letter-spacing: 0.02em; display: inline-flex; align-items: center; justify-content: center; margin-top: 1px; }
+  .file-ic { flex: 0 0 40px; width: 40px; height: 40px; border-radius: 9px; border: 1px solid var(--line); background: var(--ground); color: var(--navy); font-size: 9.5px; font-weight: 800; letter-spacing: 0.02em; display: inline-flex; align-items: center; justify-content: center; }
   .file-body { flex: 1; min-width: 0; }
   .file-name { display: block; font-size: 13.5px; font-weight: 700; color: var(--ink); line-height: 1.5; }
   .file-desc { display: block; margin-top: 2px; font-size: 12.5px; color: var(--sub); line-height: 1.55; }
+  .file-go { flex: 0 0 auto; color: var(--gold); font-size: 12px; font-weight: 800; }
+  a.file:active .file-ic { border-color: var(--gold-line); background: var(--tint); }
   .files-note { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
 
   /* ── 링크 ─────────────────────────────────── */
-  .linkbox { display: block; margin: 10px 0 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--ground); color: var(--navy); font-size: 13px; font-weight: 600; line-height: 1.55; text-decoration: none; word-break: break-all; }
-  .linkbox:active { border-color: var(--gold-line); }
   .linkrows { display: flex; flex-direction: column; gap: 8px; margin: 12px 0 0; }
   .linkrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: #FFFFFF; color: var(--navy); font-size: 14px; font-weight: 700; text-decoration: none; }
   .linkrow .lr-go { flex: 0 0 auto; font-size: 12px; font-weight: 700; color: var(--gold); }
   .linkrow:active { border-color: var(--gold-line); background: var(--tint); }
-  .emailbox { margin: 10px 0 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--ground); font-size: 13px; color: var(--sub); }
-  .emailbox strong { color: var(--navy); font-weight: 700; word-break: break-all; }
 
   /* ── 기관 유형 카드 (직접자금 / 간접자금) ───── */
   .typecard { margin: 14px 0 0; padding: 17px 16px; border: 1px solid var(--line); border-radius: 14px; background: #FFFFFF; }
@@ -311,19 +380,15 @@
   .typecard.dark .tc-chip { color: var(--gold-bright); }
   .typecard p { margin: 7px 0 0; font-size: 14px; line-height: 1.68; color: var(--sub); }
   .typecard.dark p { color: #CBD5E1; }
-  .typecard ul { margin: 8px 0 0; padding: 0 0 0 16px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; line-height: 1.65; color: var(--sub); }
-  .typecard.dark ul { color: #CBD5E1; }
   .typecard strong { color: var(--ink); font-weight: 700; }
   .typecard.dark strong { color: #FFFFFF; }
   .tc-flow { margin-top: 11px; padding: 9px 12px; border-left: 3px solid var(--gold); border-radius: 0 8px 8px 0; background: var(--tint); font-size: 13.5px; font-weight: 800; color: var(--navy); text-align: center; letter-spacing: -0.01em; }
   .typecard.dark .tc-flow { background: rgba(255, 255, 255, 0.08); color: #FFFFFF; }
 
-  /* ── 태그 그리드 ───────────────────────────── */
+  /* ── 태그 그리드 / 비교 카드 ───────────────── */
   .tags { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 12px 0 0; }
   .tag { padding: 11px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--ground); font-size: 13.5px; font-weight: 700; color: var(--navy); text-align: center; line-height: 1.4; }
   .tag small { display: block; margin-top: 2px; font-size: 11.5px; font-weight: 500; color: var(--sub); }
-
-  /* ── 비교 카드 ─────────────────────────────── */
   .compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 14px 0 0; }
   .cmp { padding: 16px 10px; border-radius: 14px; border: 1px solid var(--line); background: var(--ground); text-align: center; }
   .cmp.dark { background: var(--navy); border-color: var(--navy); }
@@ -331,9 +396,19 @@
   .cmp.dark .cmp-label { color: rgba(255, 255, 255, 0.72); }
   .cmp-val { display: block; margin-top: 6px; font-size: 18px; font-weight: 800; letter-spacing: -0.03em; color: var(--navy); line-height: 1.35; }
   .cmp.dark .cmp-val { color: #FFFFFF; }
+  .fnotes { margin: 12px 0 0; font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+  /* ── 이전/다음 안내자료 ──────────────────── */
+  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 30px 16px 0; }
+  .pg { display: flex; flex-direction: column; gap: 3px; min-height: 66px; padding: 12px 13px; border: 1px solid var(--line); border-radius: 13px; background: #FFFFFF; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+  .pg:active { border-color: var(--gold-line); background: var(--tint); }
+  .pg-k { font-size: 11px; font-weight: 800; color: var(--gold); letter-spacing: 0.02em; }
+  .pg-t { font-size: 13px; font-weight: 700; color: var(--navy); line-height: 1.45; letter-spacing: -0.01em; }
+  .pg.next { text-align: right; align-items: flex-end; }
+  .pg.all { grid-column: span 2; align-items: center; text-align: center; }
 
   /* ── 푸터 ─────────────────────────────────── */
-  .foot { margin-top: 38px; padding: 30px 18px calc(34px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--ground); text-align: center; }
+  .foot { margin-top: 38px; padding: 30px 16px calc(34px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--ground); text-align: center; }
   .foot-logo { display: inline-block; height: 30px; width: 30px; object-fit: contain; opacity: 0.92; }
   .foot-main { margin: 10px 0 0; font-size: 13.5px; font-weight: 700; color: var(--navy); line-height: 1.6; }
   .foot-sub { margin: 6px 0 0; font-size: 12px; color: var(--muted); line-height: 1.6; }
@@ -352,12 +427,10 @@
     .sec-title { font-size: 19px; }
   }
 
-  /* ═══════════ 통합 허브 전용 스타일 ═══════════ */
+  /* ═══════════ 허브 전용 ═══════════ */
   [hidden] { display: none !important; }
-  .hub-home { padding-bottom: 0; }
-
-  /* ── 폴더 탭 ─────────────────────────────── */
-  .hub-tabs { display: flex; gap: 8px; padding: 16px 18px 0; }
+  .hub-hero { margin-bottom: 0; }
+  .hub-tabs { display: flex; gap: 8px; padding: 14px 16px 0; }
   .hub-tab {
     flex: 1 1 0; min-width: 0; min-height: 48px; padding: 0 6px;
     display: inline-flex; align-items: center; justify-content: center; gap: 5px;
@@ -369,11 +442,8 @@
   .hub-tab b { font-size: 13.5px; font-weight: 800; color: var(--gold); }
   .hub-tab.is-on { background: var(--navy); border-color: var(--navy); color: #FFFFFF; }
   .hub-tab.is-on b { color: var(--gold-bright); }
-  .hub-tab:active { transform: translateY(1px); }
-
-  /* ── 검색창 ──────────────────────────────── */
   .hub-search {
-    display: flex; align-items: center; margin: 10px 18px 0;
+    display: flex; align-items: center; margin: 10px 16px 0;
     border: 1px solid var(--line); border-radius: 12px; background: var(--ground);
     transition: border-color .16s ease, background .16s ease;
   }
@@ -393,16 +463,13 @@
     border: 0; border-radius: 999px; background: transparent; color: var(--muted);
     font-size: 22px; line-height: 1; cursor: pointer; -webkit-tap-highlight-color: transparent;
   }
-  .hub-qclear:active { background: var(--line-soft); }
-
-  /* ── 목록 헤더 + 카드 ────────────────────── */
   .hub-listhead {
     display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
-    margin: 22px 18px 0; padding-bottom: 10px; border-bottom: 1.5px solid var(--navy);
+    margin: 22px 16px 0; padding-bottom: 10px; border-bottom: 1.5px solid var(--navy);
   }
   .hub-listhead h2 { margin: 0; font-size: 16.5px; font-weight: 800; color: var(--navy); letter-spacing: -0.02em; line-height: 1.4; word-break: keep-all; }
   .hub-listcount { flex: 0 0 auto; font-size: 12.5px; font-weight: 700; color: var(--gold); }
-  .hub-cards { display: flex; flex-direction: column; gap: 10px; padding: 14px 18px 0; }
+  .hub-cards { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px 0; }
   .gcard {
     display: flex; align-items: center; gap: 12px; min-height: 76px;
     padding: 14px 12px 14px 14px; background: #FFFFFF;
@@ -412,242 +479,68 @@
   }
   .gcard:active { background: var(--tint); border-color: var(--gold-line); transform: scale(0.988); }
   .gcard-no {
-    flex: 0 0 28px; align-self: flex-start; padding-top: 2px;
-    font-size: 13px; font-weight: 800; color: var(--gold); letter-spacing: 0.03em; line-height: 1.5;
+    flex: 0 0 30px; align-self: flex-start; padding-top: 1px;
+    color: var(--gold); font-size: 14px; font-weight: 800; letter-spacing: 0.02em;
   }
-  .gcard-body { flex: 1 1 auto; min-width: 0; display: block; }
-  .gcard-title { display: block; font-size: 15.5px; font-weight: 800; color: var(--ink); line-height: 1.42; letter-spacing: -0.02em; word-break: keep-all; }
-  .gcard-desc { display: block; margin-top: 3px; font-size: 12.8px; line-height: 1.56; color: var(--sub); word-break: keep-all; }
-  .gcard-meta { display: block; margin-top: 7px; font-size: 11.5px; font-weight: 600; color: var(--muted); letter-spacing: 0.01em; }
-  .gcard-meta b { color: var(--navy); font-weight: 700; }
-  .gcard-arrow { flex: 0 0 auto; color: var(--gold); display: inline-flex; }
-  .hub-empty { margin: 26px 18px 0; padding: 30px 18px; border: 1px dashed var(--line); border-radius: 14px; text-align: center; }
-  .hub-empty-t { margin: 0; font-size: 15px; font-weight: 800; color: var(--navy); }
-  .hub-empty-d { margin: 6px 0 0; font-size: 13px; color: var(--sub); }
-
-  /* ── 상세: 고정 뒤로가기 바 ───────────────── */
-  .detail-bar {
-    position: sticky; top: 0; z-index: 60;
-    display: flex; align-items: center; gap: 10px; min-height: 54px;
-    padding: 6px 12px; padding-top: calc(6px + env(safe-area-inset-top));
-    background: var(--navy); color: #FFFFFF;
-    box-shadow: 0 2px 12px rgba(10, 31, 68, 0.20);
-    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-  }
-  .back-btn {
-    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 5px;
-    min-height: 44px; padding: 0 14px 0 10px;
-    border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 999px;
-    background: rgba(255, 255, 255, 0.06); color: #FFFFFF;
-    font: inherit; font-size: 13.5px; font-weight: 700; letter-spacing: -0.01em;
-    cursor: pointer; -webkit-tap-highlight-color: transparent;
-    transition: background .15s ease;
-  }
-  .back-btn:active { background: rgba(255, 255, 255, 0.20); }
-  .back-ic { font-size: 15px; line-height: 1; color: var(--gold-bright); }
-  .detail-now {
-    flex: 1 1 auto; min-width: 0; text-align: right;
-    font-size: 12.5px; font-weight: 600; color: rgba(255, 255, 255, 0.82);
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -0.01em;
-  }
-
-  /* ── 상세: 안내 페이지 ────────────────────── */
-  .guide-page { animation: hubIn .24s cubic-bezier(.2, .7, .3, 1) both; }
-  .guide-page .topbar { position: static; }
-  @keyframes hubIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: none; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .guide-page { animation: none; }
-  }
-  @media (min-width: 560px) {
-    .gcard-title { font-size: 16.5px; }
-    .hub-listhead h2 { font-size: 17.5px; }
-  }
-
-  @media (hover: hover) {
-    .gcard:hover { border-color: var(--gold-line); background: var(--tint); }
-  }
-</style></head>
+  .gcard-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .gcard-title { font-size: 15.5px; font-weight: 800; color: var(--navy); letter-spacing: -0.02em; line-height: 1.45; }
+  .gcard-sub { font-weight: 700; color: var(--sub); font-size: 13.5px; }
+  .gcard-desc { font-size: 12.5px; color: var(--sub); line-height: 1.55; word-break: keep-all; }
+  .gcard-tag { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 5px; font-size: 10.5px; font-weight: 800; vertical-align: 2px; letter-spacing: 0.01em; }
+  .gcard-tag.tag-read { background: #F6EBD6; color: #7A5518; }
+  .gcard-tag.tag-insp { background: #E8EEF8; color: var(--navy); }
+  .gcard-go { flex: 0 0 auto; color: #B8C2D0; font-size: 22px; line-height: 1; padding-left: 2px; }
+  .hub-empty { margin: 26px 16px; padding: 26px 14px; border: 1px dashed var(--line); border-radius: 14px; text-align: center; color: var(--sub); font-size: 14px; }
+  .hub-help { margin: 22px 16px 0; padding: 14px 16px; border: 1px solid #E3D6BC; border-radius: 14px; background: var(--tint); }
+  .hub-help b { display: block; font-size: 13px; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+  .hub-help p { margin: 0; font-size: 12.5px; color: var(--sub); line-height: 1.65; }
+  @media (hover: hover) { .gcard:hover { border-color: var(--gold-line); background: var(--tint); } }
+</style>
+</head>
 <body class="hub">
-
-<div class="page hub-home" id="hub-list">
+<div class="page hub-page">
   <header class="topbar">
     <div class="brand">
       <img class="brand-logo" src="ieum_logo.png" alt="이음 로고">
       <span class="brand-name">이음</span>
     </div>
-    <span class="topbar-cat">정책자금 안내자료실</span>
+    <span class="tb-step">정책자금 안내자료실</span>
   </header>
 
   <section class="hero hub-hero">
     <div class="hero-top">
-      <span class="hero-badge">안내자료실</span>
-      <span class="hero-hint">전체 15종</span>
+      <span class="hero-badge">안내자료실 · 전체 14종</span>
+      <span class="hero-hint">로그인 없이 모바일에서 바로 확인</span>
     </div>
     <h1>이음 정책자금<br>안내자료실</h1>
-    <p>계약 직후부터 자금 실행까지, 대표님이 꼭 확인하실 안내자료 <strong>15종</strong>을 한 곳에 모았습니다.</p>
+    <p>계약업체 6 · 직접자금 3 · 간접자금 5 — 지금 필요한 안내만 골라 바로 확인하세요.</p>
   </section>
 
   <div class="hub-tabs" role="tablist" aria-label="폴더 선택">
-    <button type="button" class="hub-tab is-on" role="tab" aria-selected="true" data-cat="co">계약업체 <b>8</b></button>
-    <button type="button" class="hub-tab" role="tab" aria-selected="false" data-cat="in">간접자금 <b>2</b></button>
-    <button type="button" class="hub-tab" role="tab" aria-selected="false" data-cat="di">직접자금 <b>5</b></button>
+    <button type="button" class="hub-tab is-on" role="tab" aria-selected="true" data-cat="co">계약업체 <b>6</b></button><button type="button" class="hub-tab" role="tab" aria-selected="false" data-cat="di">직접자금 <b>3</b></button><button type="button" class="hub-tab" role="tab" aria-selected="false" data-cat="in">간접자금 <b>5</b></button>
   </div>
 
-  <div class="hub-search">
-    <span class="hub-search-ic" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M16.5 16.5L21 21"></path></svg></span>
-    <input id="hub-q" type="search" placeholder="제목 · 키워드 검색 (예: 인증서, 현장실사)" aria-label="안내자료 검색" autocomplete="off" enterkeyhint="search" spellcheck="false">
+  <label class="hub-search">
+    <span class="hub-search-ic" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.5" y2="16.5"></line></svg>
+    </span>
+    <input id="hub-q" type="search" placeholder="제목·내용 검색 (예: 확인서, 실사, 서류)" aria-label="안내자료 검색" autocomplete="off">
     <button type="button" class="hub-qclear" id="hub-qclear" aria-label="검색어 지우기" hidden>×</button>
-  </div>
+  </label>
 
   <div class="hub-listhead">
     <h2 id="hub-listhead-t">계약업체 안내사항</h2>
-    <span class="hub-listcount" id="hub-listcount">8종</span>
+    <span class="hub-listcount" id="hub-listcount">6종</span>
   </div>
 
-  <div class="hub-cards" id="hub-cards" role="list">
-    <a class="gcard" role="listitem" href="policy-guide/" data-slug="policy-guide" data-cat="co" data-q="정책자금 확인서 안내 꼭 알아두세요 정책자금은 확인서에서 시작됩니다. 진행 구조부터 장점, 상품 선택, 실제 승인 사례까지. 확인서 소진공 소상공인시장진흥공단 금리 한도 승인사례 승인 사례 상품선택 상품 선택 정책자금 이음 · 정책자금 확인서 안내 계약업체 안내사항 계약업체 진행 구조 정책자금 확인서란 확인서로 진행하면 좋은 이유 정책자금은 ‘상품 선택’이 중요합니다 어떻게 진행하느냐에 따라 결과가 달라집니다 이음이 하는 역할 혼자 진행할 때 생길 수 있는 문제 01진행 구조 02확인서란 03확인서의 장점 04상품 선택 05실제 승인 사례 06이음의 역할 07혼자 할 때 문제">
-      <span class="gcard-no">01</span>
-      <span class="gcard-body">
-        <span class="gcard-title">정책자금 확인서 안내</span>
-        <span class="gcard-desc">정책자금은 확인서에서 시작됩니다. 진행 구조부터 장점, 상품 선택, 실제 승인 사례까지.</span>
-        <span class="gcard-meta"><b>계약업체</b> · 꼭 알아두세요</span>
-      </span>
-      <span class="gcard-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></span>
-    </a>
-    <a class="gcard" role="listitem" href="contract/" data-slug="contract" data-cat="co" data-q="진행 안내 (계약 직후 필독) 계약 직후 필독 계약 직후 첫 5일. 전체 진행 순서와 전달사항, 자주 묻는 질문을 정리했습니다. 계약 프로세스 진행순서 진행 순서 전달사항 q&amp;a 자주묻는질문 첫5일 이음소개 이음 · 진행 안내 (계약 직후 필독) 계약업체 안내사항 계약업체 업무 진행 프로세스 이음 및 대표자 소개 진행 전 전달사항 (반드시 확인) 자주 묻는 질문 마지막 안내 01진행 프로세스 02이음 소개 03전달사항 04q&amp;a 05마지막 안내">
-      <span class="gcard-no">02</span>
-      <span class="gcard-body">
-        <span class="gcard-title">진행 안내 (계약 직후 필독)</span>
-        <span class="gcard-desc">계약 직후 첫 5일. 전체 진행 순서와 전달사항, 자주 묻는 질문을 정리했습니다.</span>
-        <span class="gcard-meta"><b>계약업체</b> · 계약 직후 필독</span>
-      </span>
-      <span class="gcard-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></span>
-    </a>
-    <a class="gcard" role="listitem" href="before-apply/" data-slug="before-apply" data-cat="co" data-q="자금 신청 전 안내사항 신청 전 필수 확인 신청 직전 세금체납 확인, 필요 서류 두 가지, 인증서 로그인이 막힐 때의 대처법. 세금체납 국세 지방세 서류 로그인 인증서 체크리스트 신청 전 이음 · 자금 신청 전 안내사항 계약업체 안내사항 계약업체 세금체납, 지금 바로 확인해 주세요 필요 서류는 두 가지입니다 인증서 로그인까지 막히면 신청 전 체크리스트 01세금체납 확인 02필요 서류 2가지 03로그인이 막힐 때 04신청 전 체크리스트">
-      <span class="gcard-no">03</span>
-      <span class="gcard-body">
-        <span class="gcard-title">자금 신청 전 안내사항</span>
-        <span class="gcard-desc">신청 직전 세금체납 확인, 필요 서류 두 가지, 인증서 로그인이 막힐 때의 대처법.</span>
-        <span class="gcard-meta"><b>계약업체</b> · 신청 전 필수 확인</span>
-      </span>
-      <span class="gcard-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></span>
-    </a>
-    <a class="gcard" role="listitem" href="cert-yes/" data-slug="cert-yes" data-cat="co" data-q="인증서 전달 안내 인증서 전달 · 서류 인증서만 전달하면 국세완납증명서·지방세납세증명서·과세표준증명원 발급은 저희가 합니다. 인증서 공동인증서 전달 국세완납증명서 지방세납세증명서 과세표준증명원 매출증빙 매출 증빙 서류 이음 · 인증서 전달 안내 계약업체 안내사항 계약업체 인증서를 전달해주시면 저희가 직접 발급합니다 세금체납 · 연체는 보완이 안 됩니다 대표님께서 전달해 주실 서류 서류 전달 참고 이미지 01저희가 발급하는 서류 02세금체납 경고 03전달해 주실 서류 04참고 이미지">
-      <span class="gcard-no">04</span>
-      <span class="gcard-body">
-        <span class="gcard-title">인증서 전달 안내</span>
-        <span class="gcard-desc">인증서만 전달하면 국세완납증명서·지방세납세증명서·과세표준증명원 발급은 저희가 합니다.</span>
-        <span class="gcard-meta"><b>계약업체</b> · 인증서 전달 · 서류</span>
-      </span>
-      <span class="gcard-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></span>
-    </a>
-    <a class="gcard" role="listitem" href="cert-no/" data-slug="cert-no" data-cat="co" data-q="인증서 미전달 안내 인증서 미전달 · 서류 인증서를 보내지 않으셨다면 직접 발급해 전달하실 기본 서류·매출자료·세금 관련서류. 인증서 미전달 기본서류 기본 서류 매출자료 세금 세무 사업자유형 사업자 유형 체크리스트 발급 이음 · 인증서 미전달 안내 계약업체 안내사항 계약업체 기본 서류 매출자료 세금 관련서류 사업자 유형별 체크리스트 01기본 서류 02매출자료 03세금 관련서류 04체크리스트 이미지">
-      <span class="gcard-no">05</span>
-      <span class="gcard-body">
-        <span class="gcard-title">인증서 미전달 안내</span>
-        <span class="gcard-desc">인증서를 보내지 않으셨다면 직접 발급해 전달하실 기본 서류·매출자료·세금 관련서류.</span>
-        <span class="gcard-meta"><b>계약업체</b> · 인증서 미전달 · 서류</span>
-      </span>
-      <span class="gcard-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></span>
-    </a>
-    <a class="gcard" role="listitem" href="women-biz/" data-slug="women-biz" data-cat="co" data-q="여성기업확인서 신청 안내 여성기업확인서 · 신청 여성기업확인서, 서류 3가지면 준비됩니다. 양식과 작성 예시, 발급 절차까지. 여성기업확인서 여성기업 신청 서류 한글 hwp 발급절차 양식 작성 이음 · 여성기업확인서 신청 안내 계약업체 안내사항 계약업체 준비 서류 (총 3가지) 서류 작성 방법 여성기업확인서 발급 절차 추가 안내 — 한글파일(hwp) 준비 체크리스트 01준비 서류 02작성 방법 03발급 절차 04한글파일 안내 05준비 체크리스트">
-      <span class="gcard-no">06</span>
-      <span class="gcard-body">
-        <span class="gcard-title">여성기업확인서 신청 안내</span>
-        <span class="gcard-desc">여성기업확인서, 서류 3가지면 준비됩니다. 양식과 작성 예시, 발급 절차까지.</span>
-        <span class="gcard-meta"><b>계약업체</b> · 여성기업확인서 · 신청</span>
-      </span>
-      <span class="gcard-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></span>
-    </a>
-    <a class="gcard" role="listitem" href="credit-score/" data-slug="credit" data-cat="co" data-q="신용점수 올리는 방법 안내 신용관리 · 나이스지키미 나이스지키미 앱에서 세 단계면 신용점수가 올라갑니다. 금융기관 연결 방법. 신용점수 신용 점수 나이스지키미 신용관리 금융기관 연결 공공기관 납부내역 금융정보 이음 · 신용점수 올리는 방법 안내 계약업체 안내사항 계약업체 진행 단계 금융기관 연결 방법 점수가 반영되지 않는 경우 01진행 단계 02금융기관 연결 03반영되지 않을 때">
-      <span class="gcard-no">07</span>
-      <span class="gcard-body">
-        <span class="gcard-title">신용점수 올리는 방법 안내</span>
-        <span class="gcard-desc">나이스지키미 앱에서 세 단계면 신용점수가 올라갑니다. 금융기관 연결 방법.</span>
-        <span class="gcard-meta"><b>계약업체</b> · 신용관리 · 나이스지키미</span>
-      </span>
-      <span class="gcard-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></span>
-    </a>
-    <a class="gcard" role="listitem" href="urgent/" data-slug="urgent" data-cat="co" data-q="긴급 공지사항 긴급 · 정책자금 신청 신청일 접속 폭주 대비. 아이핀 대신 공동인증서로 미리 준비해 주세요. 긴급 공지 공동인증서 아이핀 신청일 접속폭주 접속 폭주 로그인 개인인증서 사업자인증서 이음 · 긴급 공지사항 계약업체 안내사항 계약업체 긴급 공지 드리는 이유 가장 빠르고 안정적인 해결 방법 공동인증서 사용 관련 안내 ‘사업자’ 인증서와 헷갈리지 마세요 최종 안내 요약 (구)공동인증서 보내는 방법 01이유 02해결 방법 03사용 안내 04개인 인증서 05요약 06보내는 방법">
-      <span class="gcard-no">08</span>
-      <span class="gcard-body">
-        <span class="gcard-title">긴급 공지사항</span>
-        <span class="gcard-desc">신청일 접속 폭주 대비. 아이핀 대신 공동인증서로 미리 준비해 주세요.</span>
-        <span class="gcard-meta"><b>계약업체</b> · 긴급 · 정책자금 신청</span>
-      </span>
-      <span class="gcard-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></span>
-    </a>
-    <a class="gcard" role="listitem" href="indirect-read/" data-slug="indirect-read" data-cat="in" data-q="간접자금 진행 전 필독 간접자금 · 진행 전 필독 직접자금과 간접자금의 차이, 보증료가 왜 생기고 금리는 왜 다른지. 간접자금 직접자금 차이 보증료 기관비교 기관 비교 장점 금리 필독 이음 · 간접자금 진행 전 필독 간접자금 안내사항 간접자금 직접자금 기관 vs 간접자금 기관 보증료 관련 안내 간접자금 기관의 장점 마지막으로 꼭 기억하셔야 할 부분 01기관 비교 02보증료 03간접자금 장점 04핵심">
-      <span class="gcard-no">01</span>
-      <span class="gcard-body">
-        <span class="gcard-title">간접자금 진행 전 필독</span>
-        <span class="gcard-desc">직접자금과 간접자금의 차이, 보증료가 왜 생기고 금리는 왜 다른지.</span>
-        <span class="gcard-meta"><b>간접자금</b> · 간접자금 · 진행 전 필독</span>
-      </span>
-      <span class="gcard-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></span>
-    </a>
-    <a class="gcard" role="listitem" href="indirect-flow/" data-slug="indirect-flow" data-cat="in" data-q="간접자금 진행 안내 간접자금 · 진행 과정 신청 완료 후 심사, 보증드림 앱, 사업장 사진, 전자약정, 은행 방문까지. 간접자금 진행과정 진행 과정 심사 보증드림 앱 보증드림앱 사업장사진 사업장 사진 전자약정 은행방문 은행 방문 자서 이음 · 간접자금 진행 안내 간접자금 안내사항 간접자금 신청 완료 → 심사 진행 “보증드림” 앱 미리 다운로드 사업장 사진 요청 승인 후 전자약정 진행 은행 방문 → 자서 진행 중요 안내 01심사 02보증드림 앱 03사진 요청 04전자약정 05은행 방문 06중요 안내">
-      <span class="gcard-no">02</span>
-      <span class="gcard-body">
-        <span class="gcard-title">간접자금 진행 안내</span>
-        <span class="gcard-desc">신청 완료 후 심사, 보증드림 앱, 사업장 사진, 전자약정, 은행 방문까지.</span>
-        <span class="gcard-meta"><b>간접자금</b> · 간접자금 · 진행 과정</span>
-      </span>
-      <span class="gcard-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></span>
-    </a>
-    <a class="gcard" role="listitem" href="direct-prep/" data-slug="direct-prep" data-cat="di" data-q="직접자금 사전 준비 안내 직접자금 · 사전 준비 사전 준비는 사이트 3곳 가입으로 끝납니다. 아이디·비밀번호만 전달해 주세요. 직접자금 사전준비 사전 준비 소상공인 정책자금 사이트 아이핀 영상교육 영상 교육 이수 가입 이음 · 직접자금 사전 준비 안내 직접자금 안내사항 직접자금 소상공인 정책자금 사이트 아이핀(i-pin) 사이트 영상 이수 교육 사이트 마무리 체크리스트 01소상공인 사이트 02아이핀 03영상 교육 04마무리 체크">
-      <span class="gcard-no">01</span>
-      <span class="gcard-body">
-        <span class="gcard-title">직접자금 사전 준비 안내</span>
-        <span class="gcard-desc">사전 준비는 사이트 3곳 가입으로 끝납니다. 아이디·비밀번호만 전달해 주세요.</span>
-        <span class="gcard-meta"><b>직접자금</b> · 직접자금 · 사전 준비</span>
-      </span>
-      <span class="gcard-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></span>
-    </a>
-    <a class="gcard" role="listitem" href="business-plan/" data-slug="business-plan" data-cat="di" data-q="사업계획서 작성 안내 직접자금 · 서류 작성 사업계획서, 핵심만 쉽게. 자금을 어디에 얼마나 쓸지 확인하는 서류입니다. 사업계획서 작성 서류 제출 체크리스트 자금 사용계획 핵심 이음 · 사업계획서 작성 안내 직접자금 안내사항 직접자금 이것만 정해 주세요 진행 방식 (아주 쉽습니다) 전달해 주시면 그대로 제출합니다 작성 체크리스트 01핵심 02진행 방식 03제출 04체크리스트">
-      <span class="gcard-no">02</span>
-      <span class="gcard-body">
-        <span class="gcard-title">사업계획서 작성 안내</span>
-        <span class="gcard-desc">사업계획서, 핵심만 쉽게. 자금을 어디에 얼마나 쓸지 확인하는 서류입니다.</span>
-        <span class="gcard-meta"><b>직접자금</b> · 직접자금 · 서류 작성</span>
-      </span>
-      <span class="gcard-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></span>
-    </a>
-    <a class="gcard" role="listitem" href="inspection/" data-slug="inspection" data-cat="di" data-q="현장실사 대응 안내 직접자금 · 현장실사 현장실사에서 가장 많이 받는 질문과 그대로 말씀하시면 되는 답변 예시. 현장실사 대응 질문 답변 주의사항 참고영상 참고 영상 기본대응 과도한질문 이음 · 현장실사 대응 안내 직접자금 안내사항 직접자금 현장실사에서 가장 많이 받는 질문 기본 대응 방법 신청 시점 관련 질문 대표님이 꼭 기억하셔야 할 포인트 질문이 과도하다고 느껴질 경우 절대 주의사항 참고 영상 마지막 안내 01많이 받는 질문 02기본 대응 03신청 시점 04기억할 포인트 05과도한 질문 06주의사항 07참고 영상 08마지막 안내">
-      <span class="gcard-no">03</span>
-      <span class="gcard-body">
-        <span class="gcard-title">현장실사 대응 안내</span>
-        <span class="gcard-desc">현장실사에서 가장 많이 받는 질문과 그대로 말씀하시면 되는 답변 예시.</span>
-        <span class="gcard-meta"><b>직접자금</b> · 직접자금 · 현장실사</span>
-      </span>
-      <span class="gcard-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></span>
-    </a>
-    <a class="gcard" role="listitem" href="inspection-check/" data-slug="inspection-check" data-cat="di" data-q="현장실사 확인 항목 직접자금 · 현장실사 현장실사는 네 가지를 확인합니다. 사업장 운영 여부부터 당일 체크리스트까지. 현장실사 확인항목 확인 항목 운영여부 운영 여부 사업내용 사업 내용 사진촬영 사진 촬영 본인확인 본인 확인 체크리스트 이음 · 현장실사 확인 항목 직접자금 안내사항 직접자금 사업장 실제 운영 여부 확인 사업 내용 확인 사업장 사진 촬영 대표자 본인 확인 현장실사 당일 체크리스트 마무리 01운영 여부 02사업 내용 03사진 촬영 04본인 확인 05체크리스트 06마무리">
-      <span class="gcard-no">04</span>
-      <span class="gcard-body">
-        <span class="gcard-title">현장실사 확인 항목</span>
-        <span class="gcard-desc">현장실사는 네 가지를 확인합니다. 사업장 운영 여부부터 당일 체크리스트까지.</span>
-        <span class="gcard-meta"><b>직접자금</b> · 직접자금 · 현장실사</span>
-      </span>
-      <span class="gcard-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></span>
-    </a>
-    <a class="gcard" role="listitem" href="inspection-top7/" data-slug="inspection-top7" data-cat="di" data-q="현장실사 질문 top 7 직접자금 · 현장실사 담당자가 가장 많이 묻는 일곱 가지 질문과 그대로 말씀하시면 되는 답변. 현장실사 질문 top7 top 7 답변 신청관련 신청 관련 사업자금 사업 자금 과도한질문 이음 · 현장실사 질문 top 7 직접자금 안내사항 직접자금 신청 관련 질문 top 4 사업 · 자금 관련 질문 top 3 질문이 과도하다고 느껴질 경우 01신청 관련 질문 02사업·자금 질문 03과도한 질문 대응">
-      <span class="gcard-no">05</span>
-      <span class="gcard-body">
-        <span class="gcard-title">현장실사 질문 TOP 7</span>
-        <span class="gcard-desc">담당자가 가장 많이 묻는 일곱 가지 질문과 그대로 말씀하시면 되는 답변.</span>
-        <span class="gcard-meta"><b>직접자금</b> · 직접자금 · 현장실사</span>
-      </span>
-      <span class="gcard-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></span>
-    </a>
+  <div class="hub-cards" id="hub-cards">
+    <a class="gcard" href="start/" data-cat="co" data-q="이음 안내사항 (계약 직후 필독) 계약 직후 첫 5일. 대표님이 하실 일과 이음이 맡는 일을 한눈에 정리했습니다. 계약 지금 해주실 일 진행 절차 경영자문 보고서 자주 묻는 질문"><span class="gcard-no">01</span><span class="gcard-body"><span class="gcard-title">이음 안내사항 <span class="gcard-sub">(계약 직후 필독)</span><span class="gcard-tag tag-read">필독</span></span><span class="gcard-desc">계약 직후 첫 5일. 대표님이 하실 일과 이음이 맡는 일을 한눈에 정리했습니다.</span></span><span class="gcard-go" aria-hidden="true">›</span></a><a class="gcard" href="cert-yes/" data-cat="co" data-q="서류 안내 (인증서 전달 대표님) 인증서만 전달하시면 국세완납·지방세납세·과세표준증명원 발급은 이음이 합니다. 인증서 전달 보내주실 서류 이음이 발급하는 서류 거주지 형태 세금 체납 확인"><span class="gcard-no">02</span><span class="gcard-body"><span class="gcard-title">서류 안내 <span class="gcard-sub">(인증서 전달 대표님)</span></span><span class="gcard-desc">인증서만 전달하시면 국세완납·지방세납세·과세표준증명원 발급은 이음이 합니다.</span></span><span class="gcard-go" aria-hidden="true">›</span></a><a class="gcard" href="cert-no/" data-cat="co" data-q="서류 안내 (인증서 미전달 대표님) 인증서를 보내지 않으셨다면 준비하실 서류와 발급 안내를 정리했습니다. 기본 서류 매출자료 세금 관련 서류 거주지 형태 발급 방법"><span class="gcard-no">03</span><span class="gcard-body"><span class="gcard-title">서류 안내 <span class="gcard-sub">(인증서 미전달 대표님)</span></span><span class="gcard-desc">인증서를 보내지 않으셨다면 준비하실 서류와 발급 안내를 정리했습니다.</span></span><span class="gcard-go" aria-hidden="true">›</span></a><a class="gcard" href="women-biz/" data-cat="co" data-q="여성기업 확인서 진행 안내  여성기업 확인서, 서류 3가지면 준비됩니다. 양식·예시 파일·발급 절차까지. 여성기업 확인서 준비 서류 작성 예시 발급 절차"><span class="gcard-no">04</span><span class="gcard-body"><span class="gcard-title">여성기업 확인서 진행 안내</span><span class="gcard-desc">여성기업 확인서, 서류 3가지면 준비됩니다. 양식·예시 파일·발급 절차까지.</span></span><span class="gcard-go" aria-hidden="true">›</span></a><a class="gcard" href="why-hard/" data-cat="co" data-q="정책자금, 무엇이 가장 어려울까  가장 어려운 단계는 ‘맞는 자금을 고르고 성공시키는 것’. 이음이 하는 일을 정리했습니다. 가장 어려운 단계 확률 준비 이음이 하는 일 업종별 사례"><span class="gcard-no">05</span><span class="gcard-body"><span class="gcard-title">정책자금, 무엇이 가장 어려울까</span><span class="gcard-desc">가장 어려운 단계는 ‘맞는 자금을 고르고 성공시키는 것’. 이음이 하는 일을 정리했습니다.</span></span><span class="gcard-go" aria-hidden="true">›</span></a><a class="gcard" href="policy-guide/" data-cat="co" data-q="정책자금 확인서 안내  확인서 발급 흐름부터 2026년 4분기 금리표, 실제 승인 사례까지 한눈에. 진행 구조 좋은 이유 확인서 선택 결과 사례 이음의 역할"><span class="gcard-no">06</span><span class="gcard-body"><span class="gcard-title">정책자금 확인서 안내</span><span class="gcard-desc">확인서 발급 흐름부터 2026년 4분기 금리표, 실제 승인 사례까지 한눈에.</span></span><span class="gcard-go" aria-hidden="true">›</span></a><a class="gcard" href="business-plan/" data-cat="di" data-q="사업계획서 작성 안내  어디에 · 얼마를 쓸지만 정해주세요. 사업계획서 정리는 이음이 함께합니다. 이것만 정해 주세요 작성 방법 공고 유의사항 이음이 함께하는 부분"><span class="gcard-no">01</span><span class="gcard-body"><span class="gcard-title">사업계획서 작성 안내</span><span class="gcard-desc">어디에 · 얼마를 쓸지만 정해주세요. 사업계획서 정리는 이음이 함께합니다.</span></span><span class="gcard-go" aria-hidden="true">›</span></a><a class="gcard" href="ecommerce/" data-cat="di" data-q="전자상거래 업종 중요 안내  업종에 ‘전자상거래’가 있으면 보완 요청이 나올 수 있습니다. 상황별 대응을 정리했습니다. 보완 요청 이유 상황별 정리 업종 삭제 핵심 정리"><span class="gcard-no">02</span><span class="gcard-body"><span class="gcard-title">전자상거래 업종 중요 안내</span><span class="gcard-desc">업종에 ‘전자상거래’가 있으면 보완 요청이 나올 수 있습니다. 상황별 대응을 정리했습니다.</span></span><span class="gcard-go" aria-hidden="true">›</span></a><a class="gcard" href="inspection/" data-cat="di" data-q="직접자금 실사 대응 가이드  실사는 금액을 정하는 자리입니다. 질문 2가지와 15% 요건, 최종 체크리스트까지. 실사는 왜 무엇을 보나 15% 요건 질문 2가지 최종 체크리스트"><span class="gcard-no">03</span><span class="gcard-body"><span class="gcard-title">직접자금 실사 대응 가이드<span class="gcard-tag tag-insp">실사</span></span><span class="gcard-desc">실사는 금액을 정하는 자리입니다. 질문 2가지와 15% 요건, 최종 체크리스트까지.</span></span><span class="gcard-go" aria-hidden="true">›</span></a><a class="gcard" href="indirect-read/" data-cat="in" data-q="자금 진행 전 필독 (직접자금 · 간접자금) 직접자금과 간접자금의 차이, 보증료가 왜 생기고 확인서가 왜 중요한지. 두 가지 자금 직접자금 간접자금 확인서 보증료 꼭 말씀드립니다"><span class="gcard-no">01</span><span class="gcard-body"><span class="gcard-title">자금 진행 전 필독 <span class="gcard-sub">(직접자금 · 간접자금)</span><span class="gcard-tag tag-read">필독</span></span><span class="gcard-desc">직접자금과 간접자금의 차이, 보증료가 왜 생기고 확인서가 왜 중요한지.</span></span><span class="gcard-go" aria-hidden="true">›</span></a><a class="gcard" href="indirect-flow/" data-cat="in" data-q="간접자금 진행 과정 안내  신청 완료 후 심사, 보증 앱, 사업장 사진, 전자약정, 은행 방문까지. 전체 흐름 사업장 사진 은행 방문 서류 중요 안내"><span class="gcard-no">02</span><span class="gcard-body"><span class="gcard-title">간접자금 진행 과정 안내</span><span class="gcard-desc">신청 완료 후 심사, 보증 앱, 사업장 사진, 전자약정, 은행 방문까지.</span></span><span class="gcard-go" aria-hidden="true">›</span></a><a class="gcard" href="guarantee-visit/" data-cat="in" data-q="보증기관 방문 전 필독  보증기관 방문 전 가장 많이 나오는 3가지와 심사 3요소. 앱 신청 안내 업력 신용 질문 심사 기준 현장 표현 핵심 정리"><span class="gcard-no">03</span><span class="gcard-body"><span class="gcard-title">보증기관 방문 전 필독</span><span class="gcard-desc">보증기관 방문 전 가장 많이 나오는 3가지와 심사 3요소.</span></span><span class="gcard-go" aria-hidden="true">›</span></a><a class="gcard" href="guarantee-sign/" data-cat="in" data-q="보증기관 약정 단계 안내  전자약정부터 은행 방문까지. 챙길 서류와 가장 중요한 포인트. 전체 흐름 방문 서류 가장 중요한 포인트"><span class="gcard-no">04</span><span class="gcard-body"><span class="gcard-title">보증기관 약정 단계 안내</span><span class="gcard-desc">전자약정부터 은행 방문까지. 챙길 서류와 가장 중요한 포인트.</span></span><span class="gcard-go" aria-hidden="true">›</span></a><a class="gcard" href="bank-visit/" data-cat="in" data-q="은행 방문 전 필독  보증 승인 ≠ 실행. 거절돼도 재진행, 거래 의지 한마디와 방문 추천 순서. 승인과 실행 거절돼도 괜찮은 이유 현장 표현 거절 대응 추천 순서 핵심 정리"><span class="gcard-no">05</span><span class="gcard-body"><span class="gcard-title">은행 방문 전 필독</span><span class="gcard-desc">보증 승인 ≠ 실행. 거절돼도 재진행, 거래 의지 한마디와 방문 추천 순서.</span></span><span class="gcard-go" aria-hidden="true">›</span></a>
   </div>
+  <div class="hub-empty" id="hub-empty" hidden>검색 결과가 없습니다. 다른 단어로 찾아보세요.</div>
 
-  <div class="hub-empty" id="hub-empty" hidden>
-    <p class="hub-empty-t">검색 결과가 없습니다</p>
-    <p class="hub-empty-d">다른 키워드로 검색해 보세요. 예: 인증서, 세금, 현장실사</p>
+  <div class="hub-help">
+    <b>순서대로 보시면 더 편합니다</b>
+    <p>계약 직후 필독 → 서류 안내 → 확인서 안내 → 실사 → 간접자금 방문까지, 각 페이지 맨 아래 ‘다음 안내’ 버튼으로 이어서 보실 수 있습니다.</p>
   </div>
 
   <footer class="foot">
@@ -657,10 +550,11 @@
     <p class="foot-fine">본 안내서는 계약 대표님 이해를 돕기 위한 자료입니다.</p>
   </footer>
 </div>
+
 <script>
 (function () {
   'use strict';
-  var CAT_TITLE = { 'co': '계약업체 안내사항', 'in': '간접자금 안내사항', 'di': '직접자금 안내사항' };
+  var CAT_TITLE = { 'co': '계약업체 안내사항', 'di': '직접자금 안내사항', 'in': '간접자금 안내사항' };
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.hub-tab'));
   var cards = Array.prototype.slice.call(document.querySelectorAll('.gcard'));
   var qInput = document.getElementById('hub-q');

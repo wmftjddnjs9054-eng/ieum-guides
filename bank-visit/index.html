@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<title>이음 · 은행 방문 전 필독</title>
+<meta name="description" content="보증 승인 ≠ 실행. 거절돼도 재진행, 거래 의지 한마디와 방문 추천 순서.">
+<link rel="canonical" href="https://wmftjddnjs9054-eng.github.io/ieum-guides/bank-visit/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="이음">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="이음 · 은행 방문 전 필독">
+<meta property="og:description" content="보증 승인 ≠ 실행. 거절돼도 재진행, 거래 의지 한마디와 방문 추천 순서.">
+<meta property="og:image" content="https://wmftjddnjs9054-eng.github.io/ieum-guides/bank-visit/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://wmftjddnjs9054-eng.github.io/ieum-guides/bank-visit/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="이음 · 은행 방문 전 필독">
+<meta name="twitter:description" content="보증 승인 ≠ 실행. 거절돼도 재진행, 거래 의지 한마디와 방문 추천 순서.">
+<meta name="twitter:image" content="https://wmftjddnjs9054-eng.github.io/ieum-guides/bank-visit/og.png">
+<style>
+  :root {
+    --navy: #0A1F44;
+    --navy-2: #0F2B5B;
+    --gold: #B89352;
+    --gold-bright: #E5C880;
+    --gold-line: #C8A252;
+    --ink: #1A2233;
+    --sub: #5B6779;
+    --muted: #8A97A8;
+    --line: #E2E8F0;
+    --line-soft: #EEF2F6;
+    --tint: #FAF7F1;
+    --tint-warn: #FDF5E8;
+    --tint-ok: #F1F8F2;
+    --ok: #1F7A45;
+    --ground: #F6F8FB;
+    --warn: #7A4C10;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: #EDF1F6;
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.62;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body.lb-open { overflow: hidden; }
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    min-height: 100vh;
+    background: #FFFFFF;
+    box-shadow: 0 0 44px rgba(10, 31, 68, 0.07);
+    padding-bottom: calc(8px + env(safe-area-inset-bottom));
+  }
+
+  /* ── 상단 슬림 고정바 ───────────────────────── */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 50px;
+    padding: 6px 14px;
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid var(--line);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+  .tb-back {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 11px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #FFFFFF;
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .tb-back:active { background: var(--tint); border-color: var(--gold-line); }
+  .brand { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .brand-logo { display: block; height: 26px; width: 26px; object-fit: contain; }
+  .brand-name { font-size: 15px; font-weight: 800; letter-spacing: -0.03em; color: var(--navy); }
+  .tb-step {
+    flex: 0 0 auto;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--sub);
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+  .tb-step b { color: var(--gold); font-weight: 800; }
+
+  /* ── 다크 네이비 히어로 카드 ──────────────── */
+  .hero {
+    margin: 14px 16px 0;
+    padding: 24px 20px;
+    border-radius: 16px;
+    background-color: var(--navy);
+    background-image:
+      radial-gradient(120% 90% at 100% 0%, rgba(184, 147, 82, 0.22) 0%, rgba(184, 147, 82, 0) 56%),
+      linear-gradient(160deg, #0A1F44 0%, #0C254F 100%);
+    color: #FFFFFF;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .hero-badge {
+    display: inline-block;
+    border: 1px solid var(--gold-line);
+    border-radius: 6px;
+    padding: 3px 9px;
+    color: var(--gold-bright);
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.45;
+    letter-spacing: 0.01em;
+  }
+  .hero-hint { font-size: 10.5px; color: rgba(255, 255, 255, 0.42); letter-spacing: 0.01em; white-space: nowrap; }
+  .hero h1 {
+    margin: 14px 0 0;
+    font-size: 23px;
+    font-weight: 800;
+    line-height: 1.32;
+    letter-spacing: -0.03em;
+    word-break: keep-all;
+  }
+  .hero p { margin: 10px 0 0; font-size: 13.5px; line-height: 1.68; color: #CBD5E1; word-break: keep-all; }
+  .hero p strong { color: #FFFFFF; font-weight: 700; }
+
+  /* ── 핵심 3줄 + 역할 구분 카드 ─────────────── */
+  .keycard {
+    margin: 12px 16px 0;
+    border: 1px solid #E3D6BC;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #FCF9F3 0%, #FFFFFF 100%);
+    overflow: hidden;
+  }
+  .kc-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 15px 8px; }
+  .kc-tag { font-size: 11.5px; font-weight: 800; letter-spacing: 0.05em; color: var(--gold); }
+  .kc-note { font-size: 11px; color: var(--muted); letter-spacing: 0.01em; }
+  .kc-list { list-style: none; margin: 0; padding: 0 15px 4px; }
+  .kc-list li { position: relative; padding: 7px 0 7px 20px; font-size: 14.5px; font-weight: 700; line-height: 1.55; color: var(--navy); letter-spacing: -0.015em; border-top: 1px dashed #EADFC8; }
+  .kc-list li:first-child { border-top: 0; }
+  .kc-list li::before { content: ""; position: absolute; left: 3px; top: 14px; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+  .roles { display: grid; grid-template-columns: 1fr; gap: 8px; padding: 10px 12px 12px; border-top: 1px solid #EEE3CE; background: rgba(184, 147, 82, 0.05); }
+  @media (min-width: 480px) { .roles { grid-template-columns: 1fr 1fr; } }
+  .role { border-radius: 11px; padding: 10px 12px; background: #FFFFFF; border: 1px solid var(--line); }
+  .role-h { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; letter-spacing: -0.01em; }
+  .role-i .role-h { color: var(--navy); }
+  .role-y .role-h { color: #7A5518; }
+  .role-h::before { content: ""; width: 8px; height: 8px; border-radius: 3px; flex: 0 0 8px; }
+  .role-i .role-h::before { background: var(--navy); }
+  .role-y .role-h::before { background: var(--gold); }
+  .role ul { list-style: none; margin: 7px 0 0; padding: 0; }
+  .role li { position: relative; padding: 2px 0 2px 11px; font-size: 12.5px; line-height: 1.55; color: var(--sub); }
+  .role li::before { content: "·"; position: absolute; left: 1px; top: 1px; color: var(--gold); font-weight: 800; }
+  .role-i li { color: #3D4A5D; }
+
+  /* ── 앵커 칩 바 ───────────────────────────── */
+  .chips {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 14px 16px 2px;
+    margin: 0;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chips a {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    min-height: 38px;
+    padding: 0 13px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #FFFFFF;
+    color: var(--navy);
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .chips a .cn { color: var(--gold); margin-right: 5px; font-weight: 800; }
+  .chips a:active { background: var(--tint); border-color: var(--gold-line); }
+
+  /* ── 번호형 에디토리얼 섹션 ───────────────── */
+  .sec { padding: 26px 16px 0; scroll-margin-top: 58px; }
+  .sec + .sec { margin-top: 30px; border-top: 1px solid var(--line); padding-top: 26px; }
+  .sec-head { display: flex; align-items: baseline; gap: 10px; padding-bottom: 11px; border-bottom: 1.5px solid var(--navy); }
+  .sec-no { flex: 0 0 auto; color: var(--gold); font-size: 13px; font-weight: 800; letter-spacing: 0.03em; }
+  .sec-title { margin: 0; font-size: 18px; font-weight: 800; line-height: 1.4; letter-spacing: -0.025em; color: var(--navy); }
+  .sec > p, .sec > p.sec-lead { margin: 12px 0 0; font-size: 14.5px; line-height: 1.72; }
+  .sec > p { color: #3D4A5D; }
+  .sec > p.sec-lead { margin-top: 13px; color: var(--sub); font-size: 14.5px; }
+  .sec p strong, .sec li strong { color: var(--ink); font-weight: 700; }
+  .sub-h {
+    margin: 24px 0 2px;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -0.015em;
+    line-height: 1.45;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .sub-h::before { content: ""; flex: 0 0 3px; width: 3px; height: 14px; border-radius: 2px; background: var(--gold); }
+
+  /* ── 번호 포인트 리스트 ───────────────────── */
+  .points { list-style: none; margin: 6px 0 0; padding: 0; }
+  .point { display: flex; gap: 12px; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid var(--line-soft); }
+  .point:last-child { border-bottom: 0; padding-bottom: 4px; }
+  .pt-no { flex: 0 0 14px; font-size: 14px; font-weight: 800; color: var(--gold); line-height: 1.6; }
+  .pt-body { flex: 1; min-width: 0; }
+  .pt-title { display: block; margin: 0; font-size: 15.5px; font-weight: 800; color: var(--ink); line-height: 1.5; letter-spacing: -0.01em; }
+  .pt-desc { margin: 3px 0 0; font-size: 14px; color: var(--sub); line-height: 1.68; }
+  .pt-desc strong { color: var(--ink); }
+  .owner { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 5px; font-size: 10.5px; font-weight: 700; vertical-align: 1px; letter-spacing: 0.01em; }
+  .owner.own-i { background: #E8EEF8; color: var(--navy); }
+  .owner.own-y { background: #F6EBD6; color: #7A5518; }
+
+  /* ── 원형 번호 스텝 (세로 연결선) ──────────── */
+  .steps { list-style: none; margin: 8px 0 0; padding: 0; }
+  .step { display: flex; gap: 14px; align-items: flex-start; position: relative; padding: 0 0 18px; }
+  .step:last-child { padding-bottom: 2px; }
+  .step:not(:last-child)::after { content: ""; position: absolute; left: 13px; top: 32px; bottom: 2px; width: 1px; background: #DCE3EC; }
+  .step-no {
+    flex: 0 0 27px; width: 27px; height: 27px;
+    border-radius: 999px; border: 1.5px solid var(--navy); background: #FFFFFF;
+    color: var(--navy); font-size: 12px; font-weight: 800;
+    display: inline-flex; align-items: center; justify-content: center;
+    position: relative; z-index: 1;
+  }
+  .step-body { flex: 1; min-width: 0; padding-top: 1px; }
+  .step-title { margin: 0; font-size: 15.5px; font-weight: 800; line-height: 1.5; letter-spacing: -0.01em; color: var(--ink); }
+  .step-desc { margin: 3px 0 0; font-size: 14px; line-height: 1.68; color: var(--sub); }
+  .step-desc strong { color: var(--ink); }
+  .step-desc a { color: var(--navy); font-weight: 700; text-decoration: underline; word-break: break-all; }
+
+  /* ── 핵심 콜아웃 (골드 좌측 바) ────────────── */
+  .callout {
+    margin: 16px 0 0;
+    padding: 14px 16px;
+    background: var(--tint);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 10px 10px 0;
+    font-size: 14.5px;
+    line-height: 1.68;
+    color: #2B3548;
+    font-weight: 600;
+  }
+  .callout strong { color: var(--navy); font-weight: 800; }
+  .callout.warn { background: var(--tint-warn); color: #5B3E14; }
+  .callout.warn strong { color: #4A3008; }
+  .callout.ok { background: var(--tint-ok); color: #1D5233; border-left-color: var(--ok); }
+  .callout.ok strong { color: #164026; }
+  .callout .cl { display: block; font-size: 11px; font-weight: 800; letter-spacing: 0.06em; color: var(--gold); margin-bottom: 3px; }
+
+  /* ── 체크/불릿 리스트 ─────────────────────── */
+  .tick, .ulist { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+  .tick li { position: relative; padding-left: 22px; font-size: 14px; line-height: 1.65; color: #3D4A5D; }
+  .tick li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--gold); font-weight: 800; font-size: 13px; }
+  .tick.neg li::before { content: "×"; color: #B45309; }
+  .ulist li { position: relative; padding-left: 13px; font-size: 14px; line-height: 1.68; color: #3D4A5D; }
+  .ulist li::before { content: ""; position: absolute; left: 1px; top: 0.72em; width: 4px; height: 4px; border-radius: 50%; background: var(--gold); }
+
+  /* 질문 라인 */
+  .qlines { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid var(--line-soft); }
+  .qlines li { padding: 14px 2px; border-bottom: 1px solid var(--line-soft); font-size: 15.5px; font-weight: 800; color: var(--ink); display: flex; gap: 10px; align-items: flex-start; line-height: 1.5; letter-spacing: -0.01em; }
+  .qlines li::before { content: "Q"; flex: 0 0 auto; color: var(--gold); font-size: 13px; font-weight: 800; margin-top: 2px; }
+
+  /* 인용/답변 예시 */
+  .quote { margin: 10px 0 0; padding: 12px 15px; background: var(--ground); border-left: 2px solid #D5C3A2; border-radius: 0 8px 8px 0; font-size: 14px; line-height: 1.7; color: #2B3548; }
+  .quote + .quote { margin-top: 8px; }
+  .quote.bad { background: #FBF3EE; border-left-color: #D89B6A; }
+  .quote.good { background: #F2F8F4; border-left-color: #6DA987; }
+  .q-cap { display: block; margin: 12px 0 0; font-size: 11.5px; font-weight: 800; letter-spacing: 0.04em; color: var(--gold); }
+  .q-cap.bad { color: #B45309; }
+  .q-cap.good { color: var(--ok); }
+
+  /* ── 아코디언 (details) ───────────────────── */
+  .accs { margin: 8px 0 0; border-top: 1px solid var(--line-soft); }
+  .acc { border-bottom: 1px solid var(--line-soft); }
+  .acc summary { display: flex; align-items: flex-start; gap: 10px; padding: 15px 2px; list-style: none; cursor: pointer; min-height: 48px; -webkit-tap-highlight-color: transparent; }
+  .acc summary::-webkit-details-marker { display: none; }
+  .acc summary::marker { content: ""; }
+  .acc-qm { flex: 0 0 auto; font-size: 13px; font-weight: 800; color: var(--gold); line-height: 1.7; padding-top: 2px; }
+  .acc-num { flex: 0 0 24px; width: 24px; height: 24px; margin-top: 1px; border-radius: 999px; border: 1.5px solid var(--navy); color: var(--navy); font-size: 11.5px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+  .acc-title { flex: 1; min-width: 0; font-size: 15px; font-weight: 800; color: var(--ink); line-height: 1.5; letter-spacing: -0.01em; }
+  .acc-ic { flex: 0 0 18px; width: 18px; height: 18px; position: relative; margin-top: 4px; }
+  .acc-ic::before, .acc-ic::after { content: ""; position: absolute; left: 50%; top: 50%; width: 11px; height: 1.5px; background: #8492A6; border-radius: 2px; transition: transform 0.18s ease; }
+  .acc-ic::before { transform: translate(-50%, -50%); }
+  .acc-ic::after { transform: translate(-50%, -50%) rotate(90deg); }
+  .acc[open] .acc-ic::after { transform: translate(-50%, -50%) rotate(0deg); }
+  .acc-body { padding: 0 2px 16px 26px; font-size: 14px; line-height: 1.72; color: #48566A; }
+  .acc-body p { margin: 0 0 8px; }
+  .acc-body p:last-child { margin-bottom: 0; }
+  .acc-body .quote:first-child { margin-top: 0; }
+  .acc-body ul { margin: 6px 0 0; padding-left: 17px; }
+  .acc-body li + li { margin-top: 2px; }
+
+  /* ── 인터랙티브 체크리스트 ─────────────────── */
+  .checklist { margin: 14px 0 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #FFFFFF; }
+  .cl-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 14px; background: var(--ground); border-bottom: 1px solid var(--line); }
+  .cl-count { font-size: 12.5px; font-weight: 700; color: var(--sub); letter-spacing: 0.01em; }
+  .cl-count b { color: var(--navy); font-size: 15px; font-weight: 800; margin: 0 2px; }
+  .cl-reset { border: 0; background: transparent; padding: 4px 2px; min-height: 32px; font: inherit; font-size: 12px; color: var(--muted); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+  .cl-list { display: flex; flex-direction: column; }
+  .cl-item { display: flex; align-items: flex-start; gap: 12px; width: 100%; min-height: 54px; padding: 13px 14px; margin: 0; border: 0; border-bottom: 1px solid var(--line-soft); background: #FFFFFF; font: inherit; text-align: left; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background 0.12s ease; }
+  .cl-item:last-child { border-bottom: 0; }
+  .cl-item:active { background: var(--ground); }
+  .cl-box { flex: 0 0 22px; width: 22px; height: 22px; border-radius: 7px; border: 1.5px solid #C3CEDC; margin-top: 1px; position: relative; transition: background 0.15s ease, border-color 0.15s ease; }
+  .cl-item[aria-pressed="true"] .cl-box { background: var(--navy); border-color: var(--navy); }
+  .cl-item[aria-pressed="true"] .cl-box::after { content: ""; position: absolute; left: 7px; top: 3px; width: 5px; height: 10px; border-right: 2px solid #FFFFFF; border-bottom: 2px solid #FFFFFF; transform: rotate(40deg); }
+  .cl-text { flex: 1; min-width: 0; }
+  .cl-text strong { display: block; font-size: 14.5px; font-weight: 700; line-height: 1.5; color: var(--ink); }
+  .cl-text small { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.55; color: var(--sub); }
+  .cl-tag { display: inline-block; margin-right: 6px; padding: 1px 6px; border-radius: 5px; font-size: 10.5px; font-weight: 800; vertical-align: 2px; letter-spacing: 0.01em; }
+  .cl-tag.i { background: #E8EEF8; color: var(--navy); }
+  .cl-tag.y { background: #F6EBD6; color: #7A5518; }
+  .cl-item[aria-pressed="true"] strong { color: var(--muted); }
+  .cl-item[aria-pressed="true"] small { color: #A7B2C1; }
+
+  /* ── 이미지 갤러리 ─────────────────────────── */
+  .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 10px; margin: 14px 0 0; }
+  .gallery.one { grid-template-columns: 1fr; }
+  .gallery.three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shot { margin: 0; min-width: 0; }
+  .shot-btn { display: block; width: 100%; padding: 6px; background: #FFFFFF; border: 1px solid var(--line); border-radius: 10px; cursor: zoom-in; -webkit-tap-highlight-color: transparent; }
+  .shot-btn:active { border-color: var(--gold-line); }
+  .shot-btn img { display: block; width: 100%; height: auto; border-radius: 4px; }
+  .shot figcaption { margin-top: 6px; font-size: 12px; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+  .shot-cap { margin: 10px 0 0; font-size: 12px; color: var(--muted); }
+
+  /* ── 첨부파일 안내 박스 ────────────────────── */
+  .files { margin: 14px 0 0; padding: 4px 14px 10px; border: 1px solid var(--line); border-radius: 14px; background: #FFFFFF; }
+  .files-cap { margin: 10px 0 0; font-size: 11.5px; font-weight: 800; letter-spacing: 0.04em; color: var(--gold); }
+  .file { display: flex; gap: 11px; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--line-soft); text-decoration: none; color: inherit; }
+  .file:last-of-type { border-bottom: 0; }
+  .file-ic { flex: 0 0 40px; width: 40px; height: 40px; border-radius: 9px; border: 1px solid var(--line); background: var(--ground); color: var(--navy); font-size: 9.5px; font-weight: 800; letter-spacing: 0.02em; display: inline-flex; align-items: center; justify-content: center; }
+  .file-body { flex: 1; min-width: 0; }
+  .file-name { display: block; font-size: 13.5px; font-weight: 700; color: var(--ink); line-height: 1.5; }
+  .file-desc { display: block; margin-top: 2px; font-size: 12.5px; color: var(--sub); line-height: 1.55; }
+  .file-go { flex: 0 0 auto; color: var(--gold); font-size: 12px; font-weight: 800; }
+  a.file:active .file-ic { border-color: var(--gold-line); background: var(--tint); }
+  .files-note { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+
+  /* ── 링크 ─────────────────────────────────── */
+  .linkrows { display: flex; flex-direction: column; gap: 8px; margin: 12px 0 0; }
+  .linkrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: #FFFFFF; color: var(--navy); font-size: 14px; font-weight: 700; text-decoration: none; }
+  .linkrow .lr-go { flex: 0 0 auto; font-size: 12px; font-weight: 700; color: var(--gold); }
+  .linkrow:active { border-color: var(--gold-line); background: var(--tint); }
+
+  /* ── 기관 유형 카드 (직접자금 / 간접자금) ───── */
+  .typecard { margin: 14px 0 0; padding: 17px 16px; border: 1px solid var(--line); border-radius: 14px; background: #FFFFFF; }
+  .typecard.dark { background: var(--navy); border-color: var(--navy); }
+  .tc-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 6px; font-size: 16px; font-weight: 800; color: var(--navy); letter-spacing: -0.02em; }
+  .typecard.dark .tc-head { color: #FFFFFF; }
+  .tc-chip { display: inline-block; border: 1px solid var(--gold-line); border-radius: 5px; padding: 1px 7px; font-size: 10.5px; font-weight: 700; color: var(--gold); letter-spacing: 0.01em; }
+  .typecard.dark .tc-chip { color: var(--gold-bright); }
+  .typecard p { margin: 7px 0 0; font-size: 14px; line-height: 1.68; color: var(--sub); }
+  .typecard.dark p { color: #CBD5E1; }
+  .typecard strong { color: var(--ink); font-weight: 700; }
+  .typecard.dark strong { color: #FFFFFF; }
+  .tc-flow { margin-top: 11px; padding: 9px 12px; border-left: 3px solid var(--gold); border-radius: 0 8px 8px 0; background: var(--tint); font-size: 13.5px; font-weight: 800; color: var(--navy); text-align: center; letter-spacing: -0.01em; }
+  .typecard.dark .tc-flow { background: rgba(255, 255, 255, 0.08); color: #FFFFFF; }
+
+  /* ── 태그 그리드 / 비교 카드 ───────────────── */
+  .tags { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 12px 0 0; }
+  .tag { padding: 11px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--ground); font-size: 13.5px; font-weight: 700; color: var(--navy); text-align: center; line-height: 1.4; }
+  .tag small { display: block; margin-top: 2px; font-size: 11.5px; font-weight: 500; color: var(--sub); }
+  .compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 14px 0 0; }
+  .cmp { padding: 16px 10px; border-radius: 14px; border: 1px solid var(--line); background: var(--ground); text-align: center; }
+  .cmp.dark { background: var(--navy); border-color: var(--navy); }
+  .cmp-label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); line-height: 1.45; }
+  .cmp.dark .cmp-label { color: rgba(255, 255, 255, 0.72); }
+  .cmp-val { display: block; margin-top: 6px; font-size: 18px; font-weight: 800; letter-spacing: -0.03em; color: var(--navy); line-height: 1.35; }
+  .cmp.dark .cmp-val { color: #FFFFFF; }
+  .fnotes { margin: 12px 0 0; font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+  /* ── 이전/다음 안내자료 ──────────────────── */
+  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 30px 16px 0; }
+  .pg { display: flex; flex-direction: column; gap: 3px; min-height: 66px; padding: 12px 13px; border: 1px solid var(--line); border-radius: 13px; background: #FFFFFF; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+  .pg:active { border-color: var(--gold-line); background: var(--tint); }
+  .pg-k { font-size: 11px; font-weight: 800; color: var(--gold); letter-spacing: 0.02em; }
+  .pg-t { font-size: 13px; font-weight: 700; color: var(--navy); line-height: 1.45; letter-spacing: -0.01em; }
+  .pg.next { text-align: right; align-items: flex-end; }
+  .pg.all { grid-column: span 2; align-items: center; text-align: center; }
+
+  /* ── 푸터 ─────────────────────────────────── */
+  .foot { margin-top: 38px; padding: 30px 16px calc(34px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--ground); text-align: center; }
+  .foot-logo { display: inline-block; height: 30px; width: 30px; object-fit: contain; opacity: 0.92; }
+  .foot-main { margin: 10px 0 0; font-size: 13.5px; font-weight: 700; color: var(--navy); line-height: 1.6; }
+  .foot-sub { margin: 6px 0 0; font-size: 12px; color: var(--muted); line-height: 1.6; }
+  .foot-fine { margin: 3px 0 0; font-size: 11.5px; color: #A5B0C0; line-height: 1.6; }
+
+  /* ── 풀스크린 라이트박스 ──────────────────── */
+  .lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(4, 10, 22, 0.95); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: calc(56px + env(safe-area-inset-top)) 14px calc(30px + env(safe-area-inset-bottom)); }
+  .lightbox[hidden] { display: none; }
+  .lb-close { position: absolute; top: calc(10px + env(safe-area-inset-top)); right: 12px; width: 44px; height: 44px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.08); color: #FFFFFF; font-size: 22px; line-height: 1; cursor: zoom-out; display: flex; align-items: center; justify-content: center; }
+  .lb-stage { flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
+  .lb-stage img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px; background: #FFFFFF; }
+  .lb-cap { margin-top: 12px; max-width: 560px; text-align: center; font-size: 13px; line-height: 1.55; color: #CBD5E1; }
+
+  @media (min-width: 560px) {
+    .hero h1 { font-size: 26px; }
+    .sec-title { font-size: 19px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="topbar">
+    <a class="tb-back" href="../" aria-label="전체 안내자료">← 전체</a>
+    <div class="brand">
+      <img class="brand-logo" src="ieum_logo.png" alt="이음 로고">
+      <span class="brand-name">이음</span>
+    </div>
+    <span class="tb-step">간접자금 <b>05</b> / 05</span>
+  </header>
+
+  <section class="hero">
+    <div class="hero-top">
+      <span class="hero-badge">간접자금 · 마지막 단계</span>
+    </div>
+    <h1>은행 방문은<br>자금 실행이 결정되는 마지막 단계입니다</h1>
+    <p>구조를 알고 대응하면, 한 곳에서 거절돼도 끝이 아닙니다.</p>
+  </section>
+
+<section class="keycard" aria-label="이 페이지 핵심 3줄">
+  <div class="kc-head"><span class="kc-tag">이 페이지 핵심 3줄</span><span class="kc-note">5초 만에 파악</span></div>
+  <ul class="kc-list"><li>보증 승인과 은행 실행은 별개 — 은행이 별도로 심사합니다</li><li>거절돼도 다른 지점·다른 은행에서 같은 조건으로 다시 진행할 수 있습니다</li><li>거래 의지 한 마디가 결과를 바꿉니다</li></ul>
+  <div class="roles">
+    <div class="role role-i"><div class="role-h">이음이 하는 일</div><ul><li>은행 방문 전 예상 질문·멘트 안내</li><li>거절 시 보증서 전달·재진행 안내</li><li>자금 실행 후 결과보고서 정리</li></ul></div>
+    <div class="role role-y"><div class="role-h">대표님 1분 확인</div><ul><li>보증서 승인 확인</li><li>은행 방문 · 지참 서류 출력 챙기기</li><li>사업자 카드·자동이체 등 거래 의지 표현</li></ul></div>
+  </div>
+</section>
+
+<nav class="chips" aria-label="섹션 바로가기">
+  <a href="#sec-01"><span class="cn">01</span>승인과 실행</a>
+  <a href="#sec-02"><span class="cn">02</span>거절돼도</a>
+  <a href="#sec-03"><span class="cn">03</span>현장 표현</a>
+  <a href="#sec-04"><span class="cn">04</span>거절 대응</a>
+  <a href="#sec-05"><span class="cn">05</span>추천 순서</a>
+  <a href="#sec-06"><span class="cn">06</span>긍정적으로 보는 것</a>
+  <a href="#sec-07"><span class="cn">07</span>보증비율 확인</a>
+  <a href="#sec-08"><span class="cn">08</span>핵심 정리</a>
+  <a href="#sec-09"><span class="cn">09</span>자주 묻는 질문</a>
+  <a href="#sec-10"><span class="cn">10</span>체크리스트</a>
+</nav>
+  <main>
+    <section class="sec" id="sec-01">
+      <div class="sec-head"><span class="sec-no">01</span><h2 class="sec-title">보증 승인과 은행 실행은 다릅니다</h2></div>
+<div class="compare"><div class="cmp"><span class="cmp-label">보증기관</span><span class="cmp-val" style="font-size:15px;">보증 승인</span></div><div class="cmp dark"><span class="cmp-label">은행</span><span class="cmp-val" style="font-size:15px;">별도 심사 후 자금 실행</span></div></div><p style="margin-top:12px;">이 과정에서 거절이 나올 수 있지만, 정상적인 절차입니다.</p>
+    </section>
+
+    <section class="sec" id="sec-02">
+      <div class="sec-head"><span class="sec-no">02</span><h2 class="sec-title">은행에서 거절돼도 괜찮은 이유</h2></div>
+<div class="callout">보증서가 승인된 상태라면 <strong>다른 지점·다른 은행에서 같은 조건으로 다시 진행</strong>할 수 있습니다. 보증서를 잘 받았다면(보증비율 90%·95%·100%) <strong>은행은 대표님이 고르는 것</strong>입니다.</div>
+    </section>
+
+    <section class="sec" id="sec-03">
+      <div class="sec-head"><span class="sec-no">03</span><h2 class="sec-title">은행에서 이렇게 말씀하세요</h2></div>
+<p class="sec-lead">은행은 실제 거래 고객인지, 앞으로도 거래할 고객인지를 봅니다.</p><span class="q-cap">처음 방문하면</span><div class="quote good">“보증서 승인받았고, 자금 실행 진행하려고 방문했습니다.”</div><span class="q-cap">은행이 소극적일 때</span><div class="quote good">“사업자 카드도 같이 만들고 자동이체도 연결할 생각입니다. 앞으로 주거래 은행으로 쓰려고 하니 실행 가능 여부 확인 부탁드립니다.”</div><div class="callout">이 한 문장으로 <strong>단순 자금 고객 → 거래 고객</strong>으로 인식이 바뀝니다.</div>
+    </section>
+
+    <section class="sec" id="sec-04">
+      <div class="sec-head"><span class="sec-no">04</span><h2 class="sec-title">거절되면 바로 이렇게</h2></div>
+<span class="q-cap">보증기관 담당자에게</span><div class="quote good">“첫 번째 은행에서 부결되어, 실행 가능한 은행 확인 후 연락드리겠습니다. 그 은행으로 보증서 전달 부탁드립니다.”</div><p>보증서는 실행할 은행으로 전달돼야 진행됩니다. 이 과정에서는 대표님이 직접 은행을 확인하셔야 하는 경우가 많습니다.</p>
+    </section>
+
+    <section class="sec" id="sec-05">
+      <div class="sec-head"><span class="sec-no">05</span><h2 class="sec-title">은행 방문 추천 순서</h2></div>
+<p class="sec-lead">실무 기준으로 시간 대비 효율이 좋은 순서입니다.</p><div class="tags"><div class="tag">1. 농협</div><div class="tag">2. 신한은행</div><div class="tag">3. 우리은행</div><div class="tag">4. 국민은행</div><div class="tag" style="grid-column: span 2;">5. 하나은행</div></div><p class="fnotes">코칭 내용을 정확히 이해하고 진행하신 실제 사례가 있습니다.</p>
+    </section>
+
+    <section class="sec" id="sec-06">
+      <div class="sec-head"><span class="sec-no">06</span><h2 class="sec-title">은행이 긍정적으로 보는 것</h2></div>
+<ul class="tick">
+  <li>사업자 카드 발급</li>
+  <li>자동이체 등록</li>
+  <li>주거래 전환 의지</li>
+  <li>신규 계좌 · 통장 개설</li>
+</ul>
+    </section>
+
+    <section class="sec" id="sec-07">
+      <div class="sec-head"><span class="sec-no">07</span><h2 class="sec-title">보증비율 100%가 아닐 때 꼭 확인</h2></div>
+<ul class="tick">
+  <li>증액 가능 여부</li>
+  <li>자금 실행 후 입금일</li>
+</ul><div class="callout">자금 규모와 일정에 직접 영향을 주는 부분입니다.</div>
+    </section>
+
+    <section class="sec" id="sec-08">
+      <div class="sec-head"><span class="sec-no">08</span><h2 class="sec-title">핵심 정리</h2></div>
+<ul class="tick">
+  <li>보증 승인 ≠ 자금 실행 확정</li>
+  <li>은행은 별도로 심사</li>
+  <li>한 곳 거절 = 끝 아님, 은행은 고를 수 있음</li>
+  <li>거래 의지 표현이 결과를 바꿈</li>
+</ul><div class="callout">자금 실행 후에는 자금조달 결과보고서로 진행 결과와 다음 자금 시점까지 정리해 드립니다.</div><p>은행 방문 전후로 궁금한 점은 바로 말씀 주세요. 자금 실행까지 끝까지 함께하겠습니다.</p>
+    </section>
+
+    <section class="sec" id="sec-09">
+      <div class="sec-head"><span class="sec-no">09</span><h2 class="sec-title">자주 묻는 질문</h2></div>
+<div class="accs">
+<details class="acc">
+  <summary><span class="acc-qm">Q.</span><span class="acc-title">보증이 승인됐는데 은행에서 거절됐어요.</span><span class="acc-ic" aria-hidden="true"></span></summary>
+  <div class="acc-body">
+<p>정상적인 절차입니다. 보증서가 승인된 상태라면 다른 지점·다른 은행에서 같은 조건으로 다시 진행할 수 있습니다. 보증기관 담당자에게 실행 가능한 은행 확인 후 보증서 전달을 요청하시면 됩니다.</p>
+  </div>
+</details>
+<details class="acc">
+  <summary><span class="acc-qm">Q.</span><span class="acc-title">은행이 소극적이면 어떻게 하나요?</span><span class="acc-ic" aria-hidden="true"></span></summary>
+  <div class="acc-body">
+<p>“사업자 카드도 같이 만들고 자동이체도 연결할 생각입니다. 앞으로 주거래 은행으로 쓰려고 하니 실행 가능 여부 확인 부탁드립니다.”라고 말씀해 보세요. 거래 의지를 표현하는 한 마디로 인식이 바뀝니다.</p>
+  </div>
+</details>
+<details class="acc">
+  <summary><span class="acc-qm">Q.</span><span class="acc-title">보증비율이 100%가 아니면요?</span><span class="acc-ic" aria-hidden="true"></span></summary>
+  <div class="acc-body">
+<p>증액 가능 여부와 자금 실행 후 입금일을 꼭 확인하세요. 자금 규모와 일정에 직접 영향을 주는 부분입니다.</p>
+  </div>
+</details>
+</div>
+    </section>
+
+    <section class="sec" id="sec-10">
+      <div class="sec-head"><span class="sec-no">10</span><h2 class="sec-title">1분 확인 체크리스트</h2></div>
+<p class="sec-lead">체크박스를 누르면 완료 표시가 저장됩니다. <strong>이음 진행</strong>은 이음이 챙기고, <strong>대표님 확인</strong>만 표시해 두시면 됩니다.</p><div class="checklist" data-id="main">
+  <div class="cl-head"><span class="cl-count">완료 <b>0</b> / 6</span><button type="button" class="cl-reset">초기화</button></div>
+  <div class="cl-list">
+    <button type="button" class="cl-item" data-k="1" aria-pressed="false"><span class="cl-box" aria-hidden="true"></span><span class="cl-text"><strong><span class="cl-tag y">대표님 확인</span>보증서 승인 확인</strong></span></button>
+    <button type="button" class="cl-item" data-k="2" aria-pressed="false"><span class="cl-box" aria-hidden="true"></span><span class="cl-text"><strong><span class="cl-tag y">대표님 확인</span>은행 방문 · 지참 서류 출력</strong></span></button>
+    <button type="button" class="cl-item" data-k="3" aria-pressed="false"><span class="cl-box" aria-hidden="true"></span><span class="cl-text"><strong><span class="cl-tag y">대표님 확인</span>사업자 카드·자동이체 등 거래 의지 준비</strong></span></button>
+    <button type="button" class="cl-item" data-k="4" aria-pressed="false"><span class="cl-box" aria-hidden="true"></span><span class="cl-text"><strong><span class="cl-tag i">이음 진행</span>방문 전 예상 질문·멘트 안내</strong></span></button>
+    <button type="button" class="cl-item" data-k="5" aria-pressed="false"><span class="cl-box" aria-hidden="true"></span><span class="cl-text"><strong><span class="cl-tag i">이음 진행</span>거절 시 보증서 전달 · 재진행 안내</strong></span></button>
+    <button type="button" class="cl-item" data-k="6" aria-pressed="false"><span class="cl-box" aria-hidden="true"></span><span class="cl-text"><strong><span class="cl-tag i">이음 진행</span>자금 실행 후 자금조달 결과보고서</strong></span></button>
+  </div>
+</div><p class="fnotes">※ 이 페이지에서 체크한 내용은 이 기기에만 저장됩니다.</p>
+    </section>
+<nav class="pager" aria-label="이전·다음 안내자료">
+  <a class="pg pg-prev" href="../guarantee-sign/"><span class="pg-k">← 이전 안내</span><span class="pg-t">보증기관 약정 단계 안내</span></a>
+  <a class="pg pg-next" href="../"><span class="pg-k">마지막 안내</span><span class="pg-t">전체 안내자료 →</span></a>
+</nav>
+  </main>
+
+  <footer class="foot">
+    <img class="foot-logo" src="ieum_logo.png" alt="">
+    <p class="foot-main">문의사항은 담당 컨설턴트에게 편하게 말씀해 주세요.</p>
+    <p class="foot-sub">이음 (이음에이치) · 우리 사업 홍보·정책자금 파트너</p>
+    <p class="foot-fine">본 안내서는 계약 대표님 이해를 돕기 위한 자료입니다.</p>
+  </footer>
+</div>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="이미지 확대">
+  <button type="button" class="lb-close" id="lb-close" aria-label="닫기">×</button>
+  <div class="lb-stage" id="lb-stage"><img id="lb-img" src="" alt=""></div>
+  <div class="lb-cap" id="lb-cap"></div>
+</div>
+
+<script>
+(function () {
+  var PAGE = 'bank-visit';
+  var mem = {};
+
+  function storeGet(k) {
+    try {
+      var v = window.localStorage.getItem(k);
+      return v === null ? null : JSON.parse(v);
+    } catch (e) {
+      return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null;
+    }
+  }
+  function storeSet(k, v) {
+    mem[k] = v;
+    try { window.localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
+  }
+
+  document.querySelectorAll('.checklist').forEach(function (cl) {
+    var id = cl.getAttribute('data-id') || 'check';
+    var key = 'ieum-guide-v3:' + PAGE + ':' + id;
+    var items = Array.prototype.slice.call(cl.querySelectorAll('.cl-item'));
+    var countEl = cl.querySelector('.cl-count b');
+    var resetBtn = cl.querySelector('.cl-reset');
+    function save() {
+      storeSet(key, items.map(function (b) { return b.getAttribute('aria-pressed') === 'true'; }));
+    }
+    function update() {
+      var n = items.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; }).length;
+      if (countEl) countEl.textContent = n;
+    }
+    var saved = storeGet(key);
+    if (saved && saved.length === items.length) {
+      items.forEach(function (b, i) { b.setAttribute('aria-pressed', saved[i] ? 'true' : 'false'); });
+    }
+    update();
+    items.forEach(function (b) {
+      b.addEventListener('click', function () {
+        b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+        update();
+        save();
+      });
+    });
+    if (resetBtn) resetBtn.addEventListener('click', function () {
+      items.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+      update();
+      save();
+    });
+  });
+
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCap = document.getElementById('lb-cap');
+  var lbClose = document.getElementById('lb-close');
+  var lbStage = document.getElementById('lb-stage');
+  function closeLb() {
+    if (!lb) return;
+    lb.hidden = true;
+    lbImg.src = '';
+    lbImg.alt = '';
+    document.body.classList.remove('lb-open');
+  }
+  if (lb) {
+    document.querySelectorAll('.shot-btn').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var im = b.querySelector('img');
+        lbImg.src = b.getAttribute('data-full') || (im ? im.getAttribute('src') : '');
+        lbImg.alt = (im && im.alt) || '';
+        lbCap.textContent = b.getAttribute('data-cap') || '';
+        lb.hidden = false;
+        document.body.classList.add('lb-open');
+      });
+    });
+    lbClose.addEventListener('click', function (e) { e.stopPropagation(); closeLb(); });
+    lbStage.addEventListener('click', function (e) {
+      if (e.target === lbStage || e.target === lbImg) closeLb();
+    });
+    lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
+  }
+})();
+</script>
+</body>
+</html>
