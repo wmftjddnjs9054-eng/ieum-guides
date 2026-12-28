@@ -177,7 +177,8 @@
   .chips {
     display: flex;
     gap: 8px;
-    overflow-x: auto;
+    flex-wrap: wrap;
+    overflow-x: visible;
     padding: 14px 16px 2px;
     margin: 0;
     -webkit-overflow-scrolling: touch;
@@ -468,7 +469,13 @@
   <main>
     <section class="sec" id="sec-01">
       <div class="sec-head"><span class="sec-no">01</span><h2 class="sec-title">지금 해주실 일</h2></div>
-('<p class="sec-lead">계약 직후 바로 진행되는 내용입니다. 대표님이 직접 하실 일은 아래 중 <strong>두 가지뿐</strong>이고, 나머지는 이음이 챙깁니다.</p><ol class="points">\n  <li class="point"><span class="pt-no">1</span><div class="pt-body"><span class="pt-title"><span class="owner own-y">대표님 1분</span>계약금 입금 시 계약 성립</span><p class="pt-desc">입금 후 꼭 연락 한 통 부탁드립니다. 계약서 작성일 19시 이전 미입금 시 자동 취소됩니다.</p></div></li>\n  <li class="point"><span class="pt-no">2</span><div class="pt-body"><span class="pt-title"><span class="owner own-i">이음 진행</span>업무 소통방 개설</span><p class="pt-desc">모든 업무는 소통방에서 진행되며, 협조문·공문으로 필요한 사항을 요청드립니다.</p></div></li>\n  <li class="point"><span class="pt-no">3</span><div class="pt-body"><span class="pt-title"><span class="owner own-y">대표님 1분</span>대표님 인터뷰 전화 1번</span><p class="pt-desc">사업 내용, 자금이 필요한 이유, 1년 뒤 계획 등을 여쭙습니다. 사업계획서와 경영자문 보고서에 그대로 반영됩니다.</p></div></li>\n  <li class="point"><span class="pt-no">4</span><div class="pt-body"><span class="pt-title"><span class="owner own-y">대표님 1분</span>필요 서류 소통방에 업로드</span><p class="pt-desc">모든 기관에 공통으로 쓰이는 자료입니다. 4종 사진만 보내주시면 확인·정리는 이음이 합니다.</p></div></li>\n  <li class="point"><span class="pt-no">5</span><div class="pt-body"><span class="pt-title"><span class="owner own-i">이음 진행</span>6개월마다 금융거래확인서 요청</span><p class="pt-desc">기대출을 확인해 다음 자금에 대비하기 위해 상·하반기 한 번씩 요청드립니다.</p></div></li>\n</ol><div class="callout"><strong>대표님께서 꼭 해 주실 것은 인터뷰 전화 1번과 서류 사진 전달뿐입니다.</strong> 나머지 발급·정리·접수는 이음이 대신 진행합니다.</div>',)
+<p class="sec-lead">계약 직후 바로 진행되는 내용입니다. 대표님이 직접 하실 일은 아래 중 <strong>두 가지뿐</strong>이고, 나머지는 이음이 챙깁니다.</p><ol class="points">
+  <li class="point"><span class="pt-no">1</span><div class="pt-body"><span class="pt-title"><span class="owner own-y">대표님 1분</span>계약금 입금 시 계약 성립</span><p class="pt-desc">입금 후 꼭 연락 한 통 부탁드립니다. 계약서 작성일 19시 이전 미입금 시 자동 취소됩니다.</p></div></li>
+  <li class="point"><span class="pt-no">2</span><div class="pt-body"><span class="pt-title"><span class="owner own-i">이음 진행</span>업무 소통방 개설</span><p class="pt-desc">모든 업무는 소통방에서 진행되며, 협조문·공문으로 필요한 사항을 요청드립니다.</p></div></li>
+  <li class="point"><span class="pt-no">3</span><div class="pt-body"><span class="pt-title"><span class="owner own-y">대표님 1분</span>대표님 인터뷰 전화 1번</span><p class="pt-desc">사업 내용, 자금이 필요한 이유, 1년 뒤 계획 등을 여쭙습니다. 사업계획서와 경영자문 보고서에 그대로 반영됩니다.</p></div></li>
+  <li class="point"><span class="pt-no">4</span><div class="pt-body"><span class="pt-title"><span class="owner own-y">대표님 1분</span>필요 서류 소통방에 업로드</span><p class="pt-desc">모든 기관에 공통으로 쓰이는 자료입니다. 4종 사진만 보내주시면 확인·정리는 이음이 합니다.</p></div></li>
+  <li class="point"><span class="pt-no">5</span><div class="pt-body"><span class="pt-title"><span class="owner own-i">이음 진행</span>6개월마다 금융거래확인서 요청</span><p class="pt-desc">기대출을 확인해 다음 자금에 대비하기 위해 상·하반기 한 번씩 요청드립니다.</p></div></li>
+</ol><div class="callout"><strong>대표님께서 꼭 해 주실 것은 인터뷰 전화 1번과 서류 사진 전달뿐입니다.</strong> 나머지 발급·정리·접수는 이음이 대신 진행합니다.</div>
     </section>
 
     <section class="sec" id="sec-02">
