@@ -427,6 +427,26 @@
     .hero h1 { font-size: 26px; }
     .sec-title { font-size: 19px; }
   }
+
+  /* ── 대표 프로필 & 블로그 링크 (이음보드 동일) ─── */
+  .ceo-card { display: flex; gap: 16px; align-items: center; margin: 14px 0 14px; }
+  .ceo-photo { width: 88px; height: 88px; border-radius: 14px; object-fit: cover; flex-shrink: 0; border: 1px solid var(--line); background: #F1F5F9; }
+  .ceo-meta { min-width: 0; }
+  .ceo-name { font-size: 19px; font-weight: 800; color: var(--navy); letter-spacing: -0.02em; margin: 0 0 3px; }
+  .ceo-name span { font-size: 13px; font-weight: 600; color: var(--sub); margin-left: 4px; }
+  .ceo-slogan { font-size: 14px; font-weight: 700; color: var(--text); margin: 0 0 4px; }
+  .ceo-bio { font-size: 13.5px; line-height: 1.55; color: var(--sub); margin: 0; }
+  .lever-box { background: #F4F6F9; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; font-size: 14px; line-height: 1.65; color: var(--text); margin: 0 0 16px; }
+  .lever-box strong { color: var(--navy); }
+  .blog-label { font-size: 13px; color: var(--sub); margin: 0 0 8px; }
+  .blog-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 18px; }
+  .blog-btn { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: #FFFFFF; color: var(--navy); font-size: 14px; font-weight: 700; text-decoration: none; }
+  .blog-btn:hover, .blog-btn:active { border-color: var(--gold-line); background: var(--tint); }
+  .blog-btn span { color: var(--gold); font-size: 15px; }
+  @media (max-width: 420px) {
+    .ceo-photo { width: 76px; height: 76px; }
+  }
+
 </style>
 </head>
 <body>
@@ -554,7 +574,29 @@
 
     <section class="sec" id="sec-06">
       <div class="sec-head"><span class="sec-no">06</span><h2 class="sec-title">이음을 소개합니다</h2></div>
-<p class="sec-lead"><strong>한성원 대표</strong> — 평범한 사람, 평범하지 않은 실력. 전직 프로농구 선수 출신으로 15년 동안 한 목표만 보고 달려 꿈을 이뤘습니다. 이제는 대표님 차례입니다.</p><p>대표님들에게 이음은 ‘지렛대’입니다. 지렛대에 올려놓으면 더 멀리, 더 높이 갈 수 있듯이 대표님 사업이 더 멀리 갈 수 있도록 든든한 버팀목이 되겠습니다.</p><h3 class="sub-h">함께 지원해 드리는 부분</h3><div class="tags"><div class="tag">확인서 · 인증<small>여성기업·장애인기업·중소기업·청년·창업 확인서, 벤처·ISO 인증</small></div><div class="tag">지원사업 매칭<small>대표님 사업에 맞는 정부지원사업 선별·안내</small></div><div class="tag">블로그 마케팅<small>대표님 가게·회사를 소개하는 블로그 글 작성 지원</small></div></div><p class="fnotes">※ 업종과 진행 상황에 따라 지원 가능 여부가 달라질 수 있으며, 담당자가 개별로 안내드립니다.</p>
+      <div class="ceo-card">
+        <img class="ceo-photo" src="ceo-han.jpg" alt="한성원 대표 프로필 사진">
+        <div class="ceo-meta">
+          <div class="ceo-name">한성원<span>대표</span></div>
+          <div class="ceo-slogan">평범한 사람, 평범하지 않은 실력</div>
+          <p class="ceo-bio">전직 프로농구 선수 출신으로, 15년 동안 한 목표만 보고 달려 꿈을 이뤘습니다. 이제는 대표님 차례입니다.</p>
+        </div>
+      </div>
+      <div class="lever-box">대표님들에게 이음은 <strong>‘지렛대’</strong>입니다. 지렛대에 올려놓으면 더 멀리, 더 높이 갈 수 있듯이 대표님 사업이 더 멀리 갈 수 있도록 <strong>든든한 버팀목</strong>이 되겠습니다.</div>
+      <p class="blog-label">이음이 어떻게 일하는지 블로그에서 보실 수 있어요</p>
+      <div class="blog-grid">
+        <a class="blog-btn" href="https://blog.naver.com/hj171226/223845994243" target="_blank" rel="noopener">블로그 ①<span>›</span></a>
+        <a class="blog-btn" href="https://blog.naver.com/hj171226/223167610914" target="_blank" rel="noopener">블로그 ②<span>›</span></a>
+        <a class="blog-btn" href="https://blog.naver.com/hj171226/223424718269" target="_blank" rel="noopener">블로그 ③<span>›</span></a>
+        <a class="blog-btn" href="https://blog.naver.com/hj171226/223589931525" target="_blank" rel="noopener">블로그 ④<span>›</span></a>
+      </div>
+      <h3 class="sub-h">함께 지원해 드리는 부분</h3>
+      <div class="tags">
+        <div class="tag">확인서 · 인증<small>여성기업·장애인기업·중소기업·청년·창업 확인서, 벤처·ISO 인증</small></div>
+        <div class="tag">지원사업 매칭<small>대표님 사업에 맞는 정부지원사업 선별·안내</small></div>
+        <div class="tag">블로그 마케팅<small>대표님 가게·회사를 소개하는 블로그 글 작성 지원</small></div>
+      </div>
+      <p class="fnotes">※ 업종과 진행 상황에 따라 지원 가능 여부가 달라질 수 있으며, 담당자가 개별로 안내드립니다.</p>
     </section>
 
     <section class="sec" id="sec-07">
