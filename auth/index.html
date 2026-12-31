@@ -181,6 +181,9 @@
 
     <button class="cta" id="startBtn">지금 카톡 인증 받기</button>
     <div class="cta-sub">승인 후 따로 '완료' 문자 안 보내셔도 자동 확인됩니다.</div>
+    <div class="tip-box hide" id="sendFail" style="margin-top:12px;background:#FEF2F2;border-color:#FECACA;color:#991B1B;">
+      <strong>전송이 확인되지 않았어요.</strong><br/>기존 카톡방에 한 줄만 남겨 주세요. 바로 다시 보내 드립니다.
+    </div>
 
     <div class="footer">
       이음에이치 · 총괄이사 한성원<br/>
@@ -234,7 +237,11 @@
       </div>
     </div>
 
-    <button class="back-btn" id="resetBtn">처음 화면으로 돌아가기 (테스트용)</button>
+    <div class="tip-box hide" id="sendFail2" style="background:#FEF2F2;border-color:#FECACA;color:#991B1B;">
+      <strong>전송이 확인되지 않았어요.</strong><br/>기존 카톡방에 한 줄만 남겨 주세요. 바로 다시 보내 드립니다.
+    </div>
+
+    <button class="back-btn" id="resetBtn">다시 요청하기</button>
 
     <div class="footer">
       이음에이치 · 총괄이사 한성원<br/>
@@ -244,20 +251,103 @@
 </div>
 
 <script>
-  const p = new URLSearchParams(location.search);
+  // 이음 간편인증 원클릭 신호 (Google Apps Script 웹 앱 → wmftjddnjs9054@gmail.com 메일 발송)
+  var SIGNAL_URL = 'https://script.google.com/macros/s/AKfycbzMDOz1cQcapUccmLhIZvOBMFSNxfXJ98NVrYVXe1ogZa3yXJZk3B-Y5_AvsbSVfeg9BQ/exec';
+  var SIGNAL_KEY = 'ieum-signal-7Q4m9x2p';
+
+  var p = new URLSearchParams(location.search);
   if (p.get('biz')) document.getElementById('bizName').textContent = p.get('biz');
   if (p.get('name')) document.getElementById('repName').textContent = p.get('name') + ' 대표님';
   if (p.get('phone')) document.getElementById('repPhone').textContent = p.get('phone');
 
-  const btn = document.getElementById('startBtn');
-  btn.addEventListener('click', () => {
-    document.getElementById('view1').classList.add('hide');
-    document.getElementById('view2').classList.remove('hide');
+  var shownBiz = document.getElementById('bizName').textContent.trim();
+  var shownName = document.getElementById('repName').textContent.replace(/\s*대표님$/, '').trim();
+  var shownPhone = document.getElementById('repPhone').textContent.trim();
+
+  function kstNow() {
+    var d = new Date(Date.now() + 9 * 3600 * 1000);
+    function n(v) { return String(v).padStart(2, '0'); }
+    return d.getUTCFullYear() + '-' + n(d.getUTCMonth() + 1) + '-' + n(d.getUTCDate()) +
+      ' ' + n(d.getUTCHours()) + ':' + n(d.getUTCMinutes()) + ':' + n(d.getUTCSeconds()) + ' KST';
+  }
+
+  var btn = document.getElementById('startBtn');
+  var view1 = document.getElementById('view1');
+  var view2 = document.getElementById('view2');
+  var sendFail = document.getElementById('sendFail');
+  var sendFail2 = document.getElementById('sendFail2');
+  var sending = false;
+
+  function showStep2() {
+    view1.classList.add('hide');
+    view2.classList.remove('hide');
     window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  function showFail() {
+    sending = false;
+    btn.disabled = false;
+    btn.textContent = '지금 카톡 인증 받기';
+    if (view2.classList.contains('hide')) {
+      sendFail.classList.remove('hide');
+    } else {
+      sendFail2.classList.remove('hide');
+    }
+  }
+
+  function sendSignal(done) {
+    var q = new URLSearchParams({
+      k: SIGNAL_KEY,
+      biz: shownBiz.slice(0, 60),
+      name: shownName.slice(0, 40),
+      phone: shownPhone.slice(0, 30),
+      at: kstNow(),
+      src: (location.origin + location.pathname).slice(0, 200)
+    });
+    var url = SIGNAL_URL + '?' + q.toString();
+    fetch(url, { mode: 'no-cors', cache: 'no-store', keepalive: true })
+      .then(function () { done(true); })
+      .catch(function () {
+        // fetch가 막히면 이미지 핑으로 한 번 더 시도
+        var img = new Image();
+        var finished = false;
+        img.onload = img.onerror = function () { if (!finished) { finished = true; done(true); } };
+        img.src = url + '&_p=' + Date.now();
+        setTimeout(function () { if (!finished) { finished = true; done(false); } }, 4500);
+      });
+  }
+
+  btn.addEventListener('click', function () {
+    if (sending) return; // 중복 클릭 방지
+    sending = true;
+    btn.disabled = true;
+    btn.textContent = '요청 보내는 중…';
+    sendFail.classList.add('hide');
+    sendFail2.classList.add('hide');
+    var answered = false;
+    // 화면은 즉시 초록색 2번 화면으로 전환하고, 신호 실패가 확인되면 안내를 띄운다
+    showStep2();
+    sendSignal(function (ok) {
+      if (answered) return;
+      answered = true;
+      if (ok) {
+        btn.disabled = false;
+        btn.textContent = '지금 카톡 인증 받기';
+        sending = false;
+      } else {
+        showFail();
+      }
+    });
   });
-  document.getElementById('resetBtn').addEventListener('click', () => {
-    document.getElementById('view2').classList.add('hide');
-    document.getElementById('view1').classList.remove('hide');
+
+  document.getElementById('resetBtn').addEventListener('click', function () {
+    view2.classList.add('hide');
+    view1.classList.remove('hide');
+    sendFail.classList.add('hide');
+    sendFail2.classList.add('hide');
+    sending = false;
+    btn.disabled = false;
+    btn.textContent = '지금 카톡 인증 받기';
     window.scrollTo({ top: 0, behavior: 'instant' });
   });
 </script>
