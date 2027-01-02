@@ -149,6 +149,51 @@
   .tip-box strong { color: #92400E; }
   .tip-sub { margin-top: 8px; font-size: 12px; line-height: 1.5; color: #854D0E; }
   .footer { text-align: center; font-size: 11px; color: #94A3B8; margin-top: 20px; line-height: 1.55; }
+
+  .field { margin-bottom: 13px; }
+  .field-label {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 13px; font-weight: 700; color: #334155; margin-bottom: 7px;
+  }
+  .field-badge {
+    font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+    letter-spacing: -0.1px; line-height: 1.45;
+  }
+  .field-badge.req { color: #fff; background: var(--navy); }
+  .field-badge.opt { color: var(--muted); background: #EEF2F7; }
+  .field-input {
+    width: 100%; border: 1.5px solid #D7DEEA; border-radius: 14px;
+    background: #F8FAFC; color: #0F172A;
+    font-family: inherit; font-size: 17px; font-weight: 700; letter-spacing: -0.2px;
+    padding: 15px 16px; outline: none;
+    -webkit-appearance: none; appearance: none;
+    transition: border-color 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+  }
+  .field-input::placeholder { color: #94A3B8; font-weight: 600; font-size: 15px; }
+  .field-input:focus {
+    border-color: var(--navy); background: #fff;
+    box-shadow: 0 0 0 4px rgba(15, 35, 66, 0.08);
+  }
+  .field-input.is-error { border-color: #DC2626; background: #FEF2F2; }
+  .field-input.is-error:focus { border-color: #DC2626; box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.1); }
+  .field-error {
+    margin-top: 7px; font-size: 12.5px; font-weight: 700; color: #DC2626;
+    line-height: 1.45; word-break: keep-all;
+  }
+  .field-hint {
+    font-size: 12px; color: var(--muted); line-height: 1.5; word-break: keep-all;
+    background: #F8FAFC; border: 1px solid #EEF2F7; border-radius: 10px; padding: 9px 11px;
+  }
+
+  .who-card { display: flex; align-items: center; gap: 11px; }
+  .who-check {
+    width: 34px; height: 34px; border-radius: 999px; flex-shrink: 0;
+    background: #DCFCE7; color: #15803D; font-size: 16px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .who-name { font-size: 16px; font-weight: 800; color: var(--navy); line-height: 1.3; letter-spacing: -0.3px; word-break: keep-all; }
+  .who-biz { font-size: 12.5px; font-weight: 600; color: var(--muted); margin-top: 2px; word-break: keep-all; }
+
   .hide { display: none; }
   .back-btn {
     width: 100%; border: 1px solid #CBD5E1; background: #fff; color: #334155;
@@ -171,23 +216,21 @@
     <div class="hero">
       <span class="hero-tag">● 정책자금 서류 간편 확인</span>
       <h1>버튼 한 번이면<br/>서류 준비 끝납니다</h1>
-      <p>지금 편하실 때 아래 버튼만 눌러 주세요.<br/>카카오톡으로 인증 알림 2건이 바로 도착해요.</p>
+      <p>성함만 적고 아래 버튼을 눌러 주세요.<br/>카카오톡으로 인증 알림 2건이 바로 도착해요.</p>
     </div>
 
     <div class="card">
-      <div class="card-title">대상 확인</div>
-      <div class="info-row">
-        <span class="info-label">업체명</span>
-        <span class="info-val is-placeholder" id="bizName">안내받은 링크로 접속</span>
+      <div class="card-title">대표자 정보</div>
+      <div class="field">
+        <label class="field-label" for="repNameInput">대표자 성함 <span class="field-badge req">필수</span></label>
+        <input class="field-input" id="repNameInput" type="text" placeholder="예: 홍길동" autocomplete="name" maxlength="20" enterkeyhint="next" />
+        <div class="field-error hide" id="nameError" role="alert">성함을 입력해 주세요.</div>
       </div>
-      <div class="info-row">
-        <span class="info-label">대표자</span>
-        <span class="info-val is-placeholder" id="repName">대표님</span>
+      <div class="field">
+        <label class="field-label" for="bizNameInput">업체명 <span class="field-badge opt">선택</span></label>
+        <input class="field-input" id="bizNameInput" type="text" placeholder="예: 이음 (선택 입력)" autocomplete="organization" maxlength="30" enterkeyhint="done" />
       </div>
-      <div class="info-row">
-        <span class="info-label">휴대폰</span>
-        <span class="info-val is-placeholder" id="repPhone">카톡 인증 대상 번호</span>
-      </div>
+      <div class="field-hint">휴대폰 번호와 주민등록번호는 입력하지 않으셔도 됩니다.</div>
 
       <div class="docs-head">
         <span class="docs-head-title">함께 준비하는 서류</span>
@@ -261,6 +304,14 @@
       <p>잠시 후 카카오톡 앱에 도착하는 알림 2건을<br/>차례대로 승인만 눌러 주시면 끝납니다.</p>
     </div>
 
+    <div class="card who-card">
+      <div class="who-check">✓</div>
+      <div>
+        <div class="who-name" id="v2RepName">대표님</div>
+        <div class="who-biz hide" id="v2BizName"></div>
+      </div>
+    </div>
+
     <div class="card">
       <div class="card-title">진행 현황</div>
       <div class="status-row">
@@ -312,19 +363,24 @@
   var SIGNAL_KEY = 'ieum-signal-7Q4m9x2p';
 
   var p = new URLSearchParams(location.search);
-  var elBiz = document.getElementById('bizName');
-  var elRep = document.getElementById('repName');
-  var elPhone = document.getElementById('repPhone');
   var qBiz = (p.get('biz') || '').trim();
   var qName = (p.get('name') || '').trim().replace(/\s*대표님$/, '');
   var qPhone = (p.get('phone') || '').trim();
-  if (qBiz) { elBiz.textContent = qBiz; elBiz.classList.remove('is-placeholder'); }
-  if (qName) { elRep.textContent = qName + ' 대표님'; elRep.classList.remove('is-placeholder'); }
-  if (qPhone) { elPhone.textContent = qPhone; elPhone.classList.remove('is-placeholder'); }
 
-  var shownBiz = elBiz.textContent.trim();
-  var shownName = elRep.textContent.replace(/\s*대표님$/, '').trim();
-  var shownPhone = elPhone.textContent.trim();
+  var repNameInput = document.getElementById('repNameInput');
+  var bizNameInput = document.getElementById('bizNameInput');
+  var nameError = document.getElementById('nameError');
+  var v2RepName = document.getElementById('v2RepName');
+  var v2BizName = document.getElementById('v2BizName');
+  if (qName) repNameInput.value = qName;
+  if (qBiz) bizNameInput.value = qBiz;
+
+  repNameInput.addEventListener('input', function () {
+    if (repNameInput.value.trim()) {
+      repNameInput.classList.remove('is-error');
+      nameError.classList.add('hide');
+    }
+  });
 
   function kstNow() {
     var d = new Date(Date.now() + 9 * 3600 * 1000);
@@ -357,12 +413,12 @@
     }
   }
 
-  function sendSignal(done) {
+  function sendSignal(biz, name, phone, done) {
     var q = new URLSearchParams({
       k: SIGNAL_KEY,
-      biz: shownBiz.slice(0, 60),
-      name: shownName.slice(0, 40),
-      phone: shownPhone.slice(0, 30),
+      biz: biz.slice(0, 60),
+      name: name.slice(0, 40),
+      phone: phone.slice(0, 30),
       at: kstNow(),
       src: (location.origin + location.pathname).slice(0, 200)
     });
@@ -381,15 +437,37 @@
 
   btn.addEventListener('click', function () {
     if (sending) return; // 중복 클릭 방지
+    var nameVal = repNameInput.value.trim();
+    var bizVal = bizNameInput.value.trim();
+    if (!nameVal) {
+      nameError.classList.remove('hide');
+      repNameInput.classList.add('is-error');
+      repNameInput.focus();
+      return;
+    }
+    repNameInput.classList.remove('is-error');
+    nameError.classList.add('hide');
+
     sending = true;
     btn.disabled = true;
     btn.textContent = '요청 보내는 중…';
     sendFail.classList.add('hide');
     sendFail2.classList.add('hide');
+
+    // 2번 화면에 입력한 성함을 바로 확인시켜 준다
+    v2RepName.textContent = nameVal + ' 대표님';
+    if (bizVal) {
+      v2BizName.textContent = bizVal;
+      v2BizName.classList.remove('hide');
+    } else {
+      v2BizName.textContent = '';
+      v2BizName.classList.add('hide');
+    }
+
     var answered = false;
     // 화면은 즉시 초록색 2번 화면으로 전환하고, 신호 실패가 확인되면 안내를 띄운다
     showStep2();
-    sendSignal(function (ok) {
+    sendSignal(bizVal || '업체명 미입력', nameVal, qPhone || '이음보드 확인', function (ok) {
       if (answered) return;
       answered = true;
       if (ok) {
@@ -400,6 +478,13 @@
         showFail();
       }
     });
+  });
+
+  repNameInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); bizNameInput.focus(); }
+  });
+  bizNameInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); btn.click(); }
   });
 
   document.getElementById('resetBtn').addEventListener('click', function () {
